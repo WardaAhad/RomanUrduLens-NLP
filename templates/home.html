@@ -1,0 +1,245 @@
+{% extends "base.html" %}
+{% block title %}Overview{% endblock %}
+
+{% block content %}
+<section class="hero-compact">
+  <div>
+    <div class="hero-tags">
+      <span class="hero-tag">100% Local</span>
+      <span class="hero-tag">Zero API</span>
+      {% if audit %}<span class="hero-tag">Seed {{ audit.random_seed }}</span>{% endif %}
+    </div>
+    <h1>Roman Urdu <span>Sentiment &amp; Emotion</span></h1>
+    <p class="hero-sub">3-class sentiment · 7-class emotion · word attribution · context compare</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn btn-hero-primary" href="{{ url_for('analyze') }}">Analyze</a>
+    <a class="btn btn-hero-ghost" href="{{ url_for('context_demo') }}">Context Demo</a>
+    <a class="btn btn-hero-ghost" href="{{ url_for('bulk') }}">Bulk CSV</a>
+  </div>
+</section>
+
+{% if not models_ready %}
+<div class="alert alert-warning">
+  <strong>Models offline.</strong> Run <code>train_baseline</code>, <code>train_deep</code>, and <code>evaluate</code>.
+</div>
+{% endif %}
+
+<!-- KPI Row -->
+<section class="grid-4">
+  <div class="stat-tile has-ring">
+    <div>
+      <div class="stat-label">Sentiment Corpus</div>
+      <div class="stat-value">
+        {% if audit %}{{ "{:,}".format(audit.sentiment.rows_after_dedup_and_cleaning) }}{% else %}—{% endif %}
+      </div>
+      <div class="stat-sub">3 classes</div>
+    </div>
+    {% if audit %}
+    {% set keep_s = (audit.sentiment.rows_after_dedup_and_cleaning / audit.sentiment.raw_rows) * 100 %}
+    <svg class="ring-gauge" viewBox="0 0 56 56" aria-hidden="true">
+      <circle class="ring-track" cx="28" cy="28" r="22"></circle>
+      <circle class="ring-fill" cx="28" cy="28" r="22" stroke-dasharray="138.2" stroke-dashoffset="{{ "%.1f"|format(138.2 * (1 - keep_s / 100)) }}"></circle>
+      <text class="ring-text" x="28" y="28">{{ "%.0f"|format(keep_s) }}%</text>
+    </svg>
+    {% endif %}
+  </div>
+
+  <div class="stat-tile has-ring">
+    <div>
+      <div class="stat-label">Emotion Corpus</div>
+      <div class="stat-value">
+        {% if audit %}{{ "{:,}".format(audit.emotion.rows_after_dedup_and_cleaning) }}{% else %}—{% endif %}
+      </div>
+      <div class="stat-sub">7 classes</div>
+    </div>
+    {% if audit %}
+    {% set keep_e = (audit.emotion.rows_after_dedup_and_cleaning / audit.emotion.raw_rows) * 100 %}
+    <svg class="ring-gauge" viewBox="0 0 56 56" aria-hidden="true">
+      <circle class="ring-track" cx="28" cy="28" r="22"></circle>
+      <circle class="ring-fill" cx="28" cy="28" r="22" stroke-dasharray="138.2" stroke-dashoffset="{{ "%.1f"|format(138.2 * (1 - keep_e / 100)) }}"></circle>
+      <text class="ring-text" x="28" y="28">{{ "%.0f"|format(keep_e) }}%</text>
+    </svg>
+    {% endif %}
+  </div>
+
+  <div class="stat-tile has-ring">
+    <div>
+      <div class="stat-label">Sentiment Macro F1</div>
+      <div class="stat-value">
+        {% if metrics and metrics.tasks.sentiment %}
+          {% set live_s = metrics.tasks.sentiment.live_model_name %}
+          {{ "%.3f"|format(metrics.tasks.sentiment.models[live_s].macro_f1) }}
+        {% else %}—{% endif %}
+      </div>
+      <div class="stat-sub">
+        {% if metrics and metrics.tasks.sentiment %}{{ "%.1f"|format(metrics.tasks.sentiment.models[live_s].accuracy * 100) }}% accuracy{% else %}—{% endif %}
+      </div>
+    </div>
+    {% if metrics and metrics.tasks.sentiment %}
+    {% set sf1 = metrics.tasks.sentiment.models[metrics.tasks.sentiment.live_model_name].macro_f1 %}
+    <svg class="ring-gauge" viewBox="0 0 56 56" aria-hidden="true">
+      <circle class="ring-track" cx="28" cy="28" r="22"></circle>
+      <circle class="ring-fill" cx="28" cy="28" r="22" stroke-dasharray="138.2" stroke-dashoffset="{{ "%.1f"|format(138.2 * (1 - sf1)) }}"></circle>
+      <text class="ring-text" x="28" y="28">{{ "%.0f"|format(sf1 * 100) }}%</text>
+    </svg>
+    {% endif %}
+  </div>
+
+  <div class="stat-tile has-ring">
+    <div>
+      <div class="stat-label">Emotion Macro F1</div>
+      <div class="stat-value">
+        {% if metrics and metrics.tasks.emotion %}
+          {% set live_e = metrics.tasks.emotion.live_model_name %}
+          {{ "%.3f"|format(metrics.tasks.emotion.models[live_e].macro_f1) }}
+        {% else %}—{% endif %}
+      </div>
+      <div class="stat-sub">
+        {% if metrics and metrics.tasks.emotion %}{{ "%.1f"|format(metrics.tasks.emotion.models[live_e].accuracy * 100) }}% accuracy{% else %}—{% endif %}
+      </div>
+    </div>
+    {% if metrics and metrics.tasks.emotion %}
+    {% set ef1 = metrics.tasks.emotion.models[metrics.tasks.emotion.live_model_name].macro_f1 %}
+    <svg class="ring-gauge" viewBox="0 0 56 56" aria-hidden="true">
+      <circle class="ring-track" cx="28" cy="28" r="22"></circle>
+      <circle class="ring-fill" cx="28" cy="28" r="22" stroke-dasharray="138.2" stroke-dashoffset="{{ "%.1f"|format(138.2 * (1 - ef1)) }}"></circle>
+      <text class="ring-text" x="28" y="28">{{ "%.0f"|format(ef1 * 100) }}%</text>
+    </svg>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Charts Row -->
+{% if metrics and audit %}
+<section class="section-gap grid-2">
+  <div class="card">
+    <div class="card-head">
+      <h2>Model Benchmark</h2>
+      <a class="card-sub" href="{{ url_for('performance') }}">Full Metrics →</a>
+    </div>
+    <div class="prob-list" style="margin-top: 0;">
+      {% set s_ens = metrics.tasks.sentiment.models.soft_voting_ensemble.macro_f1 if metrics.tasks.sentiment.models.soft_voting_ensemble else 0 %}
+      {% set s_svc = metrics.tasks.sentiment.models.calibrated_svc.macro_f1 if metrics.tasks.sentiment.models.calibrated_svc else 0 %}
+      {% set s_lr = metrics.tasks.sentiment.models.tfidf_logreg.macro_f1 %}
+      {% set s_bi = metrics.tasks.sentiment.models.bilstm.macro_f1 if metrics.tasks.sentiment.models.bilstm else 0 %}
+      {% set e_ens = metrics.tasks.emotion.models.soft_voting_ensemble.macro_f1 if metrics.tasks.emotion.models.soft_voting_ensemble else 0 %}
+      {% if s_ens %}
+      <div class="prob-row wide-label">
+        <span class="prob-name">Sent · Ensemble ★</span>
+        <div class="prob-track"><div class="prob-fill" style="width: {{ (s_ens * 100)|round(1) }}%;"></div></div>
+        <span class="prob-pct">{{ "%.4f"|format(s_ens) }}</span>
+      </div>
+      {% endif %}
+      {% if s_svc %}
+      <div class="prob-row wide-label">
+        <span class="prob-name">Sent · LinearSVC</span>
+        <div class="prob-track"><div class="prob-fill muted-bar" style="width: {{ (s_svc * 100)|round(1) }}%;"></div></div>
+        <span class="prob-pct">{{ "%.4f"|format(s_svc) }}</span>
+      </div>
+      {% endif %}
+      <div class="prob-row wide-label">
+        <span class="prob-name">Sent · TF-IDF LR</span>
+        <div class="prob-track"><div class="prob-fill muted-bar" style="width: {{ (s_lr * 100)|round(1) }}%;"></div></div>
+        <span class="prob-pct">{{ "%.4f"|format(s_lr) }}</span>
+      </div>
+      <div class="prob-row wide-label">
+        <span class="prob-name">Sent · BiLSTM</span>
+        <div class="prob-track"><div class="prob-fill muted-bar" style="width: {{ (s_bi * 100)|round(1) }}%;"></div></div>
+        <span class="prob-pct">{{ "%.4f"|format(s_bi) }}</span>
+      </div>
+      {% if e_ens %}
+      <div class="prob-row wide-label">
+        <span class="prob-name">Emo · Ensemble ★</span>
+        <div class="prob-track"><div class="prob-fill" style="width: {{ (e_ens * 100)|round(1) }}%;"></div></div>
+        <span class="prob-pct">{{ "%.4f"|format(e_ens) }}</span>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h2>Dataset Splits</h2>
+      <span class="badge badge-accent">0 Leakage</span>
+    </div>
+    {% for name in ['sentiment', 'emotion'] %}
+      {% set a = audit[name] %}
+      <div class="split-block">
+        <div class="split-header">
+          <span>{{ name|title }} · {{ "{:,}".format(a.rows_after_dedup_and_cleaning) }}</span>
+          <span class="card-sub">{{ "{:,}".format(a.duplicates_removed) }} dupes removed</span>
+        </div>
+        <div class="split-bar">
+          <div class="split-seg-train" style="width: 70%;" title="Train 70%"></div>
+          <div class="split-seg-val" style="width: 15%;" title="Validation 15%"></div>
+          <div class="split-seg-test" style="width: 15%;" title="Test 15%"></div>
+        </div>
+        <div class="split-legend">
+          <span><span class="dot" style="background:#0B6B63;"></span>Train {{ "{:,}".format(a.split_sizes.train) }}</span>
+          <span><span class="dot" style="background:#14B8A6;"></span>Val {{ "{:,}".format(a.split_sizes.val) }}</span>
+          <span><span class="dot" style="background:#0B1E1D;"></span>Test {{ "{:,}".format(a.split_sizes.test) }}</span>
+        </div>
+      </div>
+    {% endfor %}
+    {% if metrics.context_pair_evaluation and metrics.context_pair_evaluation.available %}
+      {% set lift = (metrics.context_pair_evaluation.sentiment.accuracy_with_context - metrics.context_pair_evaluation.sentiment.accuracy_reply_only) * 100 %}
+      <div class="split-block" style="padding-top: 10px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 12.5px; font-weight: 650; color: var(--obsidian);">Context Eval Lift ({{ metrics.context_pair_evaluation.total_pairs }} pairs)</span>
+        <span class="badge badge-positive">{{ "+%.1f"|format(lift) }} pp</span>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+<!-- Quick Launch -->
+<section class="section-gap grid-3">
+  <a class="launch-card" href="{{ url_for('analyze') }}">
+    <div class="launch-icon">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    </div>
+    <div class="launch-body">
+      <h3>Analyze Comment</h3>
+      <p>Single prediction, key words &amp; 5-model arena</p>
+    </div>
+    <span class="launch-arrow">→</span>
+  </a>
+  <a class="launch-card" href="{{ url_for('context_demo') }}">
+    <div class="launch-icon">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    </div>
+    <div class="launch-body">
+      <h3>Context Demo</h3>
+      <p>6 live contrasting pairs side by side</p>
+    </div>
+    <span class="launch-arrow">→</span>
+  </a>
+  <a class="launch-card" href="{{ url_for('bulk') }}">
+    <div class="launch-icon">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    </div>
+    <div class="launch-body">
+      <h3>Bulk CSV</h3>
+      <p>Up to 5,000 rows processed in memory</p>
+    </div>
+    <span class="launch-arrow">→</span>
+  </a>
+</section>
+
+<!-- Compact Pipeline Footer Strip -->
+<section class="section-gap pipeline-strip">
+  <div class="pipeline-steps">
+    <span class="pipeline-step"><span class="pipeline-num">1</span>Normalize</span>
+    <span class="pipeline-sep">→</span>
+    <span class="pipeline-step"><span class="pipeline-num">2</span>Classify</span>
+    <span class="pipeline-sep">→</span>
+    <span class="pipeline-step"><span class="pipeline-num">3</span>Explain</span>
+  </div>
+  <div class="meta-row">
+    <span class="meta-chip">No DB</span>
+    <span class="meta-chip">No Sarcasm Claim</span>
+    <a class="btn btn-secondary btn-sm" href="{{ url_for('about') }}">Specs &amp; Limits</a>
+  </div>
+</section>
+{% endblock %}

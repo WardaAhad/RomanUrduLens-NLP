@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+{% block title %}Analyze{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Analyze</h1>
+    <p>Sentiment, emotion &amp; word attribution</p>
+  </div>
+  <div class="meta-row">
+    <span class="meta-chip"><code>Ctrl+Enter</code> Run</span>
+    {% if models_ready %}
+      <span class="meta-chip">Live: <strong>{{ sentiment_model_name }}</strong></span>
+    {% endif %}
+  </div>
+</div>
+
+{% if not models_ready %}
+<div class="alert alert-warning">
+  <strong>Models offline.</strong> Train models before analyzing comments.
+</div>
+{% endif %}
+
+<div class="card">
+  <form id="analyze-form">
+    <div class="form-group">
+      <label class="form-label" for="comment-input">Comment</label>
+      <textarea id="comment-input" name="text" placeholder="yeh drama boht acha hai, acting zabardast thi"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="context-input">Context <span class="form-hint">optional</span></label>
+      <input type="text" id="context-input" name="context" placeholder="bijli phir chali gayi, teesri dafa hai aaj">
+    </div>
+
+    <div class="form-actions">
+      <div class="action-group">
+        <button type="submit" id="analyze-btn" class="btn btn-primary">Analyze</button>
+        <button type="button" id="arena-btn" class="btn btn-secondary">Compare 5 Models</button>
+        <button type="button" id="clear-btn" class="btn btn-secondary">Clear</button>
+      </div>
+      <div class="chip-row">
+        {% for ex in examples %}
+          <button
+            type="button"
+            class="chip"
+            data-example-text="{{ ex.text }}"
+            data-example-context="{{ ex.context }}"
+          >{{ ex.tag }}</button>
+        {% endfor %}
+      </div>
+    </div>
+  </form>
+</div>
+
+<div id="analyze-error" class="alert alert-error hidden section-gap" role="alert"></div>
+
+<section id="analyze-results" class="hidden section-gap">
+  <div class="grid-2">
+    <div class="card">
+      <div class="pred-head">
+        <div>
+          <div class="stat-label">Sentiment</div>
+          <div id="sent-label" class="pred-label">—</div>
+        </div>
+        <div style="text-align: right;">
+          <div id="sent-pct-big" class="pred-pct-big">—</div>
+          <div id="sent-badge" style="margin-top: 6px;"></div>
+        </div>
+      </div>
+      <div class="pred-meta">
+        <span id="sent-conf"></span>
+        <span id="sent-low-conf" class="badge badge-warn hidden">Low confidence</span>
+      </div>
+      <div id="sent-probs" class="prob-list"></div>
+    </div>
+
+    <div class="card">
+      <div class="pred-head">
+        <div>
+          <div class="stat-label">Emotion</div>
+          <div id="emo-label" class="pred-label">—</div>
+        </div>
+        <div style="text-align: right;">
+          <div id="emo-pct-big" class="pred-pct-big">—</div>
+          <div id="emo-badge" style="margin-top: 6px;"></div>
+        </div>
+      </div>
+      <div class="pred-meta">
+        <span id="emo-conf"></span>
+        <span id="emo-low-conf" class="badge badge-warn hidden">Low confidence</span>
+      </div>
+      <div id="emo-probs" class="prob-list"></div>
+    </div>
+  </div>
+
+  <div class="card section-gap">
+    <div class="card-head">
+      <h2>Key Words</h2>
+      <div class="action-group">
+        <button type="button" id="whatif-btn" class="btn btn-secondary btn-sm hidden">Remove Top Word</button>
+      </div>
+    </div>
+    <div id="highlight-output" class="highlight-box"></div>
+    <div class="legend-row" style="justify-content: space-between;">
+      <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+        <span><span class="legend-dot" style="background: #A7F3D0; border: 1px solid #6EE7B7;"></span>Positive</span>
+        <span><span class="legend-dot" style="background: #FECDD3; border: 1px solid #FDA4AF;"></span>Negative</span>
+        <span><span class="legend-dot" style="background: #E2E8F0; border: 1px solid #CBD5E1;"></span>Neutral</span>
+      </div>
+      <div id="top-words-summary">—</div>
+    </div>
+  </div>
+
+  <div id="context-compare-card" class="card section-gap hidden">
+    <div class="card-head">
+      <h2>Context Comparison</h2>
+      <span id="cmp-change-badge" class="badge badge-compared">Unchanged</span>
+    </div>
+    <div class="grid-2">
+      <div class="compare-box">
+        <div class="stat-label">Reply Only</div>
+        <p class="compare-quote" id="cmp-reply-text"></p>
+        <div class="compare-badges">
+          <span id="cmp-only-sent"></span>
+          <span>·</span>
+          <span id="cmp-only-emo"></span>
+        </div>
+      </div>
+      <div id="cmp-with-box" class="compare-box">
+        <div class="stat-label">With Context</div>
+        <p class="compare-quote" id="cmp-context-text"></p>
+        <div class="compare-badges">
+          <span id="cmp-ctx-sent"></span>
+          <span>·</span>
+          <span id="cmp-ctx-emo"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="arena-card" class="card section-gap hidden">
+    <div class="card-head">
+      <h2>5-Model Arena</h2>
+      <span class="card-sub">Side-by-side live comparison</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <h3>Sentiment</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Model</th><th>Label</th><th class="num">Conf.</th></tr></thead>
+            <tbody id="arena-sent-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3>Emotion</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Model</th><th>Label</th><th class="num">Conf.</th></tr></thead>
+            <tbody id="arena-emo-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card section-gap">
+    <details>
+      <summary>
+        <span>Preprocessing Trace</span>
+        <span class="card-sub">6 steps</span>
+      </summary>
+      <div id="trace-grid" class="trace-grid"></div>
+    </details>
+  </div>
+
+  <div class="card section-gap">
+    <details>
+      <summary>
+        <span>API JSON <code>POST /api/predict</code></span>
+        <button type="button" id="copy-json-btn" class="btn btn-secondary btn-sm">Copy</button>
+      </summary>
+      <pre id="json-output" class="json-viewer">{}</pre>
+    </details>
+  </div>
+</section>
+{% endblock %}

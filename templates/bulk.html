@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Bulk CSV{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Bulk CSV</h1>
+    <p>Batch classification · in-memory only</p>
+  </div>
+  <div class="meta-row">
+    <span class="meta-chip">Max <strong>{{ max_mb }} MB</strong></span>
+    <span class="meta-chip">Max <strong>{{ "{:,}".format(max_rows) }}</strong> rows</span>
+    <span class="meta-chip">UTF-8</span>
+  </div>
+</div>
+
+{% if not models_ready %}
+<div class="alert alert-warning">
+  <strong>Models offline.</strong> Train models before uploading CSV files.
+</div>
+{% endif %}
+
+<div class="card">
+  <form id="bulk-form">
+    <div id="dropzone" class="dropzone">
+      <div class="dropzone-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      </div>
+      <div class="dropzone-title">Drop CSV or click to browse</div>
+      <div class="dropzone-sub">No files saved to disk</div>
+      <div id="selected-file-label" style="margin-top: 8px; font-weight: 650; color: var(--accent); font-size: 13px;">No file selected</div>
+      <input type="file" id="csv-file-input" name="file" accept=".csv,text/csv" class="hidden">
+    </div>
+
+    <div class="grid-2" style="margin-top: 14px; align-items: end;">
+      <div class="form-group" style="margin-bottom: 0;">
+        <label class="form-label" for="text-col-select">Text Column</label>
+        <select id="text-col-select" name="text_column">
+          <option value="">Auto-detect</option>
+        </select>
+      </div>
+      <div class="action-group">
+        <button type="submit" id="bulk-submit-btn" class="btn btn-primary">Run Analysis</button>
+        <a class="btn btn-secondary" href="{{ url_for('api_sample_csv') }}">Sample CSV</a>
+      </div>
+    </div>
+
+    <div id="bulk-progress-wrap" class="hidden" style="margin-top: 14px;">
+      <div id="bulk-progress-label" class="card-sub">Processing...</div>
+      <div class="progress-track">
+        <div id="bulk-progress-bar" class="progress-bar"></div>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div id="bulk-error" class="alert alert-error hidden section-gap" role="alert"></div>
+
+<section id="bulk-results" class="hidden section-gap">
+  <div class="grid-4">
+    <div class="stat-tile">
+      <div class="stat-label">Total</div>
+      <div id="bulk-total" class="stat-value">0</div>
+    </div>
+    <div class="stat-tile">
+      <div class="stat-label">Analyzed</div>
+      <div id="bulk-analyzed" class="stat-value">0</div>
+    </div>
+    <div class="stat-tile">
+      <div class="stat-label">Skipped</div>
+      <div id="bulk-skipped" class="stat-value">0</div>
+    </div>
+    <div class="stat-tile">
+      <div class="stat-label">Avg Conf. (S / E)</div>
+      <div id="bulk-avg-conf" class="stat-value" style="font-size: 20px;">—</div>
+    </div>
+  </div>
+
+  <div class="grid-2 section-gap">
+    <div class="card">
+      <div class="card-head"><h2>Sentiment</h2></div>
+      <div id="bulk-sent-chart" class="prob-list" style="margin-top: 0;"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Emotion</h2></div>
+      <div id="bulk-emo-chart" class="prob-list" style="margin-top: 0;"></div>
+    </div>
+  </div>
+
+  <div class="card section-gap">
+    <div class="card-head">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <h2 style="margin: 0;">Results</h2>
+        <span id="bulk-truncated-note" class="badge badge-compared hidden">Preview: 200 rows</span>
+      </div>
+      <button type="button" id="download-csv-btn" class="btn btn-primary btn-sm">Download CSV</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="num">#</th>
+            <th>Comment</th>
+            <th>Sentiment</th>
+            <th class="num">Conf.</th>
+            <th>Emotion</th>
+            <th class="num">Conf.</th>
+          </tr>
+        </thead>
+        <tbody id="bulk-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

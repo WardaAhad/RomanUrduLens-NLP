@@ -1,0 +1,2911 @@
+{
+  "evaluated_at": "2026-12-21T20:57:27.602677+00:00",
+  "preprocessing_version": "1.0.0",
+  "random_seed": 42,
+  "deep_model_family": "bilstm",
+  "deep_model_choice_reason": "Option B (BiLSTM) selected per Section 7.2 because the local machine is CPU-only (no NVIDIA GPU / CUDA available).",
+  "tasks": {
+    "sentiment": {
+      "live_model_name": "soft_voting_ensemble",
+      "live_model_display": "Soft-Vote Ensemble (w=(0.6, 0.3, 0.1))",
+      "selection_criterion": "validation_macro_f1",
+      "models": {
+        "tfidf_logreg": {
+          "model_name": "tfidf_logreg",
+          "display_name": "TF-IDF + Logistic Regression",
+          "val_macro_f1": 0.695105,
+          "accuracy": 0.7005,
+          "macro_precision": 0.6991,
+          "macro_recall": 0.7017,
+          "macro_f1": 0.6983,
+          "f1_ci_95": [
+            0.6847,
+            0.7114
+          ],
+          "ece": 0.0522,
+          "latency_ms": 3.75,
+          "training_time_seconds": 240.81,
+          "test_size": 4538,
+          "classes": [
+            "negative",
+            "neutral",
+            "positive"
+          ],
+          "confusion_matrix": [
+            [
+              1144,
+              259,
+              173
+            ],
+            [
+              191,
+              886,
+              178
+            ],
+            [
+              253,
+              305,
+              1149
+            ]
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.7204,
+              "recall": 0.7259,
+              "f1": 0.7231,
+              "support": 1576
+            },
+            "neutral": {
+              "precision": 0.611,
+              "recall": 0.706,
+              "f1": 0.6551,
+              "support": 1255
+            },
+            "positive": {
+              "precision": 0.766,
+              "recall": 0.6731,
+              "f1": 0.7166,
+              "support": 1707
+            }
+          },
+          "reliability_bins": [
+            {
+              "bin_low": 0.3,
+              "bin_high": 0.4,
+              "count": 161,
+              "avg_confidence": 0.3783,
+              "avg_accuracy": 0.3478
+            },
+            {
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "count": 838,
+              "avg_confidence": 0.4559,
+              "avg_accuracy": 0.4869
+            },
+            {
+              "bin_low": 0.5,
+              "bin_high": 0.6,
+              "count": 970,
+              "avg_confidence": 0.5475,
+              "avg_accuracy": 0.5866
+            },
+            {
+              "bin_low": 0.6,
+              "bin_high": 0.7,
+              "count": 869,
+              "avg_confidence": 0.6473,
+              "avg_accuracy": 0.7353
+            },
+            {
+              "bin_low": 0.7,
+              "bin_high": 0.8,
+              "count": 678,
+              "avg_confidence": 0.749,
+              "avg_accuracy": 0.8186
+            },
+            {
+              "bin_low": 0.8,
+              "bin_high": 0.9,
+              "count": 580,
+              "avg_confidence": 0.8461,
+              "avg_accuracy": 0.9052
+            },
+            {
+              "bin_low": 0.9,
+              "bin_high": 1.0,
+              "count": 442,
+              "avg_confidence": 0.9427,
+              "avg_accuracy": 0.9661
+            }
+          ]
+        },
+        "calibrated_svc": {
+          "model_name": "calibrated_svc",
+          "display_name": "Calibrated LinearSVC (C=0.1)",
+          "val_macro_f1": 0.696337,
+          "accuracy": 0.7065,
+          "macro_precision": 0.702,
+          "macro_recall": 0.7018,
+          "macro_f1": 0.7017,
+          "f1_ci_95": [
+            0.6889,
+            0.7145
+          ],
+          "ece": 0.0458,
+          "latency_ms": 11.31,
+          "training_time_seconds": 25.27,
+          "test_size": 4538,
+          "classes": [
+            "negative",
+            "neutral",
+            "positive"
+          ],
+          "confusion_matrix": [
+            [
+              1180,
+              202,
+              194
+            ],
+            [
+              215,
+              805,
+              235
+            ],
+            [
+              260,
+              226,
+              1221
+            ]
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.713,
+              "recall": 0.7487,
+              "f1": 0.7304,
+              "support": 1576
+            },
+            "neutral": {
+              "precision": 0.6529,
+              "recall": 0.6414,
+              "f1": 0.6471,
+              "support": 1255
+            },
+            "positive": {
+              "precision": 0.74,
+              "recall": 0.7153,
+              "f1": 0.7274,
+              "support": 1707
+            }
+          },
+          "reliability_bins": [
+            {
+              "bin_low": 0.3,
+              "bin_high": 0.4,
+              "count": 99,
+              "avg_confidence": 0.3775,
+              "avg_accuracy": 0.3939
+            },
+            {
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "count": 692,
+              "avg_confidence": 0.4603,
+              "avg_accuracy": 0.4509
+            },
+            {
+              "bin_low": 0.5,
+              "bin_high": 0.6,
+              "count": 986,
+              "avg_confidence": 0.5498,
+              "avg_accuracy": 0.5903
+            },
+            {
+              "bin_low": 0.6,
+              "bin_high": 0.7,
+              "count": 909,
+              "avg_confidence": 0.6491,
+              "avg_accuracy": 0.7195
+            },
+            {
+              "bin_low": 0.7,
+              "bin_high": 0.8,
+              "count": 822,
+              "avg_confidence": 0.7499,
+              "avg_accuracy": 0.7932
+            },
+            {
+              "bin_low": 0.8,
+              "bin_high": 0.9,
+              "count": 652,
+              "avg_confidence": 0.8474,
+              "avg_accuracy": 0.9156
+            },
+            {
+              "bin_low": 0.9,
+              "bin_high": 1.0,
+              "count": 378,
+              "avg_confidence": 0.937,
+              "avg_accuracy": 0.9788
+            }
+          ]
+        },
+        "complement_nb": {
+          "model_name": "complement_nb",
+          "display_name": "Complement Naive Bayes (\u03b1=0.5)",
+          "val_macro_f1": 0.662992,
+          "accuracy": 0.6761,
+          "macro_precision": 0.6724,
+          "macro_recall": 0.6678,
+          "macro_f1": 0.6669,
+          "f1_ci_95": [
+            0.6541,
+            0.6808
+          ],
+          "ece": 0.0549,
+          "latency_ms": 7.3,
+          "training_time_seconds": 0.55,
+          "test_size": 4538,
+          "classes": [
+            "negative",
+            "neutral",
+            "positive"
+          ],
+          "confusion_matrix": [
+            [
+              1233,
+              182,
+              161
+            ],
+            [
+              329,
+              692,
+              234
+            ],
+            [
+              320,
+              244,
+              1143
+            ]
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.6552,
+              "recall": 0.7824,
+              "f1": 0.7131,
+              "support": 1576
+            },
+            "neutral": {
+              "precision": 0.619,
+              "recall": 0.5514,
+              "f1": 0.5832,
+              "support": 1255
+            },
+            "positive": {
+              "precision": 0.7432,
+              "recall": 0.6696,
+              "f1": 0.7045,
+              "support": 1707
+            }
+          },
+          "reliability_bins": [
+            {
+              "bin_low": 0.3,
+              "bin_high": 0.4,
+              "count": 165,
+              "avg_confidence": 0.3777,
+              "avg_accuracy": 0.3455
+            },
+            {
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "count": 636,
+              "avg_confidence": 0.4545,
+              "avg_accuracy": 0.4748
+            },
+            {
+              "bin_low": 0.5,
+              "bin_high": 0.6,
+              "count": 708,
+              "avg_confidence": 0.5485,
+              "avg_accuracy": 0.5311
+            },
+            {
+              "bin_low": 0.6,
+              "bin_high": 0.7,
+              "count": 589,
+              "avg_confidence": 0.6499,
+              "avg_accuracy": 0.5891
+            },
+            {
+              "bin_low": 0.7,
+              "bin_high": 0.8,
+              "count": 589,
+              "avg_confidence": 0.7504,
+              "avg_accuracy": 0.6672
+            },
+            {
+              "bin_low": 0.8,
+              "bin_high": 0.9,
+              "count": 574,
+              "avg_confidence": 0.8524,
+              "avg_accuracy": 0.7857
+            },
+            {
+              "bin_low": 0.9,
+              "bin_high": 1.0,
+              "count": 1277,
+              "avg_confidence": 0.9689,
+              "avg_accuracy": 0.8943
+            }
+          ]
+        },
+        "soft_voting_ensemble": {
+          "model_name": "soft_voting_ensemble",
+          "display_name": "Soft-Vote Ensemble (w=(0.6, 0.3, 0.1))",
+          "val_macro_f1": 0.700061,
+          "accuracy": 0.7074,
+          "macro_precision": 0.7041,
+          "macro_recall": 0.706,
+          "macro_f1": 0.704,
+          "f1_ci_95": [
+            0.6916,
+            0.7163
+          ],
+          "ece": 0.0504,
+          "latency_ms": 12.25,
+          "training_time_seconds": 25.82,
+          "test_size": 4538,
+          "classes": [
+            "negative",
+            "neutral",
+            "positive"
+          ],
+          "confusion_matrix": [
+            [
+              1175,
+              232,
+              169
+            ],
+            [
+              209,
+              855,
+              191
+            ],
+            [
+              260,
+              267,
+              1180
+            ]
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.7147,
+              "recall": 0.7456,
+              "f1": 0.7298,
+              "support": 1576
+            },
+            "neutral": {
+              "precision": 0.6315,
+              "recall": 0.6813,
+              "f1": 0.6554,
+              "support": 1255
+            },
+            "positive": {
+              "precision": 0.7662,
+              "recall": 0.6913,
+              "f1": 0.7268,
+              "support": 1707
+            }
+          },
+          "reliability_bins": [
+            {
+              "bin_low": 0.3,
+              "bin_high": 0.4,
+              "count": 158,
+              "avg_confidence": 0.3793,
+              "avg_accuracy": 0.3987
+            },
+            {
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "count": 779,
+              "avg_confidence": 0.4589,
+              "avg_accuracy": 0.4763
+            },
+            {
+              "bin_low": 0.5,
+              "bin_high": 0.6,
+              "count": 957,
+              "avg_confidence": 0.5489,
+              "avg_accuracy": 0.5987
+            },
+            {
+              "bin_low": 0.6,
+              "bin_high": 0.7,
+              "count": 877,
+              "avg_confidence": 0.6481,
+              "avg_accuracy": 0.7229
+            },
+            {
+              "bin_low": 0.7,
+              "bin_high": 0.8,
+              "count": 715,
+              "avg_confidence": 0.7499,
+              "avg_accuracy": 0.8126
+            },
+            {
+              "bin_low": 0.8,
+              "bin_high": 0.9,
+              "count": 606,
+              "avg_confidence": 0.848,
+              "avg_accuracy": 0.9175
+            },
+            {
+              "bin_low": 0.9,
+              "bin_high": 1.0,
+              "count": 446,
+              "avg_confidence": 0.9419,
+              "avg_accuracy": 0.9686
+            }
+          ],
+          "weights": [
+            0.6,
+            0.3,
+            0.1
+          ]
+        },
+        "bilstm": {
+          "model_name": "bilstm",
+          "display_name": "BiLSTM (Keras)",
+          "val_macro_f1": 0.673014,
+          "accuracy": 0.6844,
+          "macro_precision": 0.6849,
+          "macro_recall": 0.6875,
+          "macro_f1": 0.683,
+          "f1_ci_95": [
+            0.6693,
+            0.6958
+          ],
+          "ece": 0.0286,
+          "latency_ms": 197.36,
+          "training_time_seconds": 300.9,
+          "test_size": 4538,
+          "classes": [
+            "negative",
+            "neutral",
+            "positive"
+          ],
+          "confusion_matrix": [
+            [
+              1107,
+              277,
+              192
+            ],
+            [
+              190,
+              896,
+              169
+            ],
+            [
+              265,
+              339,
+              1103
+            ]
+          ],
+          "per_class": {
+            "negative": {
+              "precision": 0.7087,
+              "recall": 0.7024,
+              "f1": 0.7055,
+              "support": 1576
+            },
+            "neutral": {
+              "precision": 0.5926,
+              "recall": 0.7139,
+              "f1": 0.6476,
+              "support": 1255
+            },
+            "positive": {
+              "precision": 0.7534,
+              "recall": 0.6462,
+              "f1": 0.6957,
+              "support": 1707
+            }
+          },
+          "reliability_bins": [
+            {
+              "bin_low": 0.3,
+              "bin_high": 0.4,
+              "count": 125,
+              "avg_confidence": 0.3779,
+              "avg_accuracy": 0.36
+            },
+            {
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "count": 715,
+              "avg_confidence": 0.456,
+              "avg_accuracy": 0.4769
+            },
+            {
+              "bin_low": 0.5,
+              "bin_high": 0.6,
+              "count": 855,
+              "avg_confidence": 0.5475,
+              "avg_accuracy": 0.5953
+            },
+            {
+              "bin_low": 0.6,
+              "bin_high": 0.7,
+              "count": 770,
+              "avg_confidence": 0.6493,
+              "avg_accuracy": 0.6156
+            },
+            {
+              "bin_low": 0.7,
+              "bin_high": 0.8,
+              "count": 631,
+              "avg_confidence": 0.7484,
+              "avg_accuracy": 0.7132
+            },
+            {
+              "bin_low": 0.8,
+              "bin_high": 0.9,
+              "count": 651,
+              "avg_confidence": 0.8491,
+              "avg_accuracy": 0.8233
+            },
+            {
+              "bin_low": 0.9,
+              "bin_high": 1.0,
+              "count": 791,
+              "avg_confidence": 0.9577,
+              "avg_accuracy": 0.9494
+            }
+          ],
+          "best_epoch": 1
+        }
+      },
+      "confusion_matrix_image": "results/confusion_matrix_sentiment.png"
+    },
+    "emotion": {
+      "live_model_name": "soft_voting_ensemble",
+      "live_model_display": "Soft-Vote Ensemble (w=(0.6, 0.3, 0.1))",
+      "selection_criterion": "validation_macro_f1",
+      "models": {
+        "tfidf_logreg": {
+          "model_name": "tfidf_logreg",
+          "display_name": "TF-IDF + Logistic Regression",
+          "val_macro_f1": 0.933907,
+          "accuracy": 0.9277,
+          "macro_precision": 0.9289,
+          "macro_recall": 0.9273,
+          "macro_f1": 0.9278,
+          "f1_ci_95": [
+            0.9197,
+            0.9354
+          ],
+          "ece": 0.0186,
+          "latency_ms": 3.7,
+          "training_time_seconds": 235.74,
+          "test_size": 3997,
+          "classes": [
+            "anger",
+            "disgust",
+            "fear",
+            "joy",
+            "none",
+            "sadness",
+            "surprise"
+          ],
+          "confusion_matrix": [
+            [
+              585,
+              2,
+              3,
+              4,
+              5,
+              1,
+              0
+            ],
+            [
+              8,
+              490,
+              7,
+              11,
+              13,
+              11,
+              3
+            ],
+            [
+              4,
+              2,
+              514,
+              1,
+              9,
+              22,
+              1
+            ],
+            [
+              2,
+              11,
+              5,
+              518,
+              24,
+              12,
+              1
+            ],
+            [
+              1,
+              6,
+              3,
+              10,
+              560,
+              6,
+              4
+            ],
+            [
+              3,
+              8,
+              16,
+              12,
+              22,
+              523,
+              4
+            ],
+            [
+              1,
+              5,
+              6,
+              5,
+              8,
+              7,
+              518
+            ]
+          ],
+          "per_class": {
+            "anger": {
+              "precision": 0.9685,
+              "recall": 0.975,
+              "f1": 0.9718,
+              "support": 600
+            },
+            "disgust": {
+              "precision": 0.9351,
+              "recall": 0.9024,
+              "f1": 0.9185,
+              "support": 543
+            },
+            "fear": {
+              "precision": 0.9278,
+              "recall": 0.9295,
+              "f1": 0.9286,
+              "support": 553
+            },
+            "joy": {
+              "precision": 0.9234,
+              "recall": 0.904,
+              "f1": 0.9136,
+              "support": 573
+            },
+            "none": {
+              "precision": 0.8736,
+              "recall": 0.9492,
+              "f1": 0.9098,
+              "support": 590
+            },
+            "sadness": {
+              "precision": 0.8986,
+              "recall": 0.8895,
+              "f1": 0.894,
+              "support": 588
+            },
+            "surprise": {
+              "precision": 0.9755,
+              "recall": 0.9418,
+              "f1": 0.9584,
+              "support": 550
+            }
+          },
+          "reliability_bins": [
+            {
+              "bin_low": 0.2,
+              "bin_high": 0.3,
+              "count": 2,
+              "avg_confidence": 0.2834,
+              "avg_accuracy": 0.0
+            },
+            {
+              "bin_low": 0.3,
+              "bin_high": 0.4,
+              "count": 48,
+              "avg_confidence": 0.3511,
+              "avg_accuracy": 0.2708
+            },
+            {
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "count": 104,
+              "avg_confidence": 0.4555,
+              "avg_accuracy": 0.5192
+            },
+            {
+              "bin_low": 0.5,
+              "bin_high": 0.6,
+              "count": 127,
+              "avg_confidence": 0.5538,
+              "avg_accuracy": 0.5906
+            },
+            {
+              "bin_low": 0.6,
+              "bin_high": 0.7,
+              "count": 151,
+              "avg_confidence": 0.6522,
+              "avg_accuracy": 0.6821
+            },
+            {
+              "bin_low": 0.7,
+              "bin_high": 0.8,
+              "count": 202,
+              "avg_confidence": 0.7537,
+              "avg_accuracy": 0.8317
+            },
+            {
+              "bin_low": 0.8,
+              "bin_high": 0.9,
+              "count": 342,
+              "avg_confidence": 0.8567,
+              "avg_accuracy": 0.8889
+            },
+            {
+              "bin_low": 0.9,
+              "bin_high": 1.0,
+              "count": 3021,
+              "avg_confidence": 0.981,
+              "avg_accuracy": 0.9901
+            }
+          ]
+        },
+        "calibrated_svc": {
+          "model_name": "calibrated_svc",
+          "display_name": "Calibrated LinearSVC (C=1.0)",
+          "val_macro_f1": 0.931481,
+          "accuracy": 0.9272,
+          "macro_precision": 0.9285,
+          "macro_recall": 0.9267,
+          "macro_f1": 0.9272,
+          "f1_ci_95": [
+            0.9191,
+            0.9355
+          ],
+          "ece": 0.0534,
+          "latency_ms": 11.93,
+          "training_time_seconds": 21.83,
+          "test_size": 3997,
+          "classes": [
+            "anger",
+            "disgust",
+            "fear",
+            "joy",
+            "none",
+            "sadness",
+            "surprise"
+          ],
+          "confusion_matrix": [
+            [
+              588,
+              1,
+              2,
+              3,
+              5,
+              1,
+              0
+            ],
+            [
+              10,
+              484,
+              4,
+              14,
+              12,
+              16,
+              3
+            ],
+            [
+              4,
+              3,
+              511,
+              2,
+              8,
+              24,
+              1
+            ],
+            [
+              1,
+              11,
+              6,
+              514,
+              23,
+              16,
+              2
+            ],
+            [
+              1,
+              4,
+              3,
+              8,
+              562,
+              7,
+              5
+            ],
+            [
+              4,
+              9,
+              15,
+              10,
+              21,
+              527,
+              2
+            ],
+            [
+              1,
+              6,
+              5,
+              5,
+              7,
+              6,
+              520
+            ]
+          ],
+          "per_class": {
+            "anger": {
+              "precision": 0.9655,
+              "recall": 0.98,
+              "f1": 0.9727,
+              "support": 600
+            },
+            "disgust": {
+              "precision": 0.9344,
+              "recall": 0.8913,
+              "f1": 0.9123,
+              "support": 543
+            },
+            "fear": {
+              "precision": 0.9359,
+              "recall": 0.9241,
+              "f1": 0.9299,
+              "support": 553
+            },
+            "joy": {
+              "precision": 0.9245,
+              "recall": 0.897,
+              "f1": 0.9105,
+              "support": 573
+            },
+            "none": {
+              "precision": 0.8809,
+              "recall": 0.9525,
+              "f1": 0.9153,
+              "support": 590
+            },
+            "sadness": {
+              "precision": 0.8827,
+              "recall": 0.8963,
+              "f1": 0.8895,
+              "support": 588
+            },
+            "surprise": {
+              "precision": 0.9756,
+              "recall": 0.9455,
+              "f1": 0.9603,
+              "support": 550
+            }
+          },
+          "reliability_bins": [
+            {
+              "bin_low": 0.2,
+              "bin_high": 0.3,
+              "count": 4,
+              "avg_confidence": 0.2882,
+              "avg_accuracy": 0.25
+            },
+            {
+              "bin_low": 0.3,
+              "bin_high": 0.4,
+              "count": 38,
+              "avg_confidence": 0.3633,
+              "avg_accuracy": 0.3947
+            },
+            {
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "count": 100,
+              "avg_confidence": 0.4588,
+              "avg_accuracy": 0.42
+            },
+            {
+              "bin_low": 0.5,
+              "bin_high": 0.6,
+              "count": 177,
+              "avg_confidence": 0.5507,
+              "avg_accuracy": 0.5989
+            },
+            {
+              "bin_low": 0.6,
+              "bin_high": 0.7,
+              "count": 235,
+              "avg_confidence": 0.6506,
+              "avg_accuracy": 0.7702
+            },
+            {
+              "bin_low": 0.7,
+              "bin_high": 0.8,
+              "count": 311,
+              "avg_confidence": 0.7552,
+              "avg_accuracy": 0.8746
+            },
+            {
+              "bin_low": 0.8,
+              "bin_high": 0.9,
+              "count": 619,
+              "avg_confidence": 0.8597,
+              "avg_accuracy": 0.9532
+            },
+            {
+              "bin_low": 0.9,
+              "bin_high": 1.0,
+              "count": 2513,
+              "avg_confidence": 0.9639,
+              "avg_accuracy": 0.9944
+            }
+          ]
+        },
+        "complement_nb": {
+          "model_name": "complement_nb",
+          "display_name": "Complement Naive Bayes (\u03b1=0.5)",
+          "val_macro_f1": 0.844572,
+          "accuracy": 0.8386,
+          "macro_precision": 0.8424,
+          "macro_recall": 0.8388,
+          "macro_f1": 0.8368,
+          "f1_ci_95": [
+            0.8261,
+            0.8474
+          ],
+          "ece": 0.0857,
+          "latency_ms": 5.87,
+          "training_time_seconds": 0.56,
+          "test_size": 3997,
+          "classes": [
+            "anger",
+            "disgust",
+            "fear",
+            "joy",
+            "none",
+            "sadness",
+            "surprise"
+          ],
+          "confusion_matrix": [
+            [
+              593,
+              2,
+              0,
+              5,
+              0,
+              0,
+              0
+            ],
+            [
+              35,
+              452,
+              8,
+              24,
+              10,
+              5,
+              9
+            ],
+            [
+              27,
+              6,
+              450,
+              18,
+              14,
+              23,
+              15
+            ],
+            [
+              14,
+              29,
+              9,
+              472,
+              24,
+              15,
+              10
+            ],
+            [
+              37,
+              26,
+              7,
+              23,
+              464,
+              8,
+              25
+            ],
+            [
+              45,
+              25,
+              33,
+              22,
+              36,
+              405,
+              22
+            ],
+            [
+              5,
+              3,
+              9,
+              7,
+              3,
+              7,
+              516
+            ]
+          ],
+          "per_class": {
+            "anger": {
+              "precision": 0.7844,
+              "recall": 0.9883,
+              "f1": 0.8746,
+              "support": 600
+            },
+            "disgust": {
+              "precision": 0.8324,
+              "recall": 0.8324,
+              "f1": 0.8324,
+              "support": 543
+            },
+            "fear": {
+              "precision": 0.8721,
+              "recall": 0.8137,
+              "f1": 0.8419,
+              "support": 553
+            },
+            "joy": {
+              "precision": 0.8266,
+              "recall": 0.8237,
+              "f1": 0.8252,
+              "support": 573
+            },
+            "none": {
+              "precision": 0.8421,
+              "recall": 0.7864,
+              "f1": 0.8133,
+              "support": 590
+            },
+            "sadness": {
+              "precision": 0.8747,
+              "recall": 0.6888,
+              "f1": 0.7707,
+              "support": 588
+            },
+            "surprise": {
+              "precision": 0.8643,
+              "recall": 0.9382,
+              "f1": 0.8997,
+              "support": 550
+            }
+          },
+          "reliability_bins": [
+            {
+              "bin_low": 0.1,
+              "bin_high": 0.2,
+              "count": 42,
+              "avg_confidence": 0.1805,
+              "avg_accuracy": 0.2857
+            },
+            {
+              "bin_low": 0.2,
+              "bin_high": 0.3,
+              "count": 298,
+              "avg_confidence": 0.2542,
+              "avg_accuracy": 0.4564
+            },
+            {
+              "bin_low": 0.3,
+              "bin_high": 0.4,
+              "count": 371,
+              "avg_confidence": 0.3516,
+              "avg_accuracy": 0.5553
+            },
+            {
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "count": 282,
+              "avg_confidence": 0.4467,
+              "avg_accuracy": 0.6773
+            },
+            {
+              "bin_low": 0.5,
+              "bin_high": 0.6,
+              "count": 248,
+              "avg_confidence": 0.5494,
+              "avg_accuracy": 0.7218
+            },
+            {
+              "bin_low": 0.6,
+              "bin_high": 0.7,
+              "count": 228,
+              "avg_confidence": 0.6495,
+              "avg_accuracy": 0.8202
+            },
+            {
+              "bin_low": 0.7,
+              "bin_high": 0.8,
+              "count": 249,
+              "avg_confidence": 0.7526,
+              "avg_accuracy": 0.8916
+            },
+            {
+              "bin_low": 0.8,
+              "bin_high": 0.9,
+              "count": 290,
+              "avg_confidence": 0.8564,
+              "avg_accuracy": 0.9241
+            },
+            {
+              "bin_low": 0.9,
+              "bin_high": 1.0,
+              "count": 1989,
+              "avg_confidence": 0.9815,
+              "avg_accuracy": 0.9809
+            }
+          ]
+        },
+        "soft_voting_ensemble": {
+          "model_name": "soft_voting_ensemble",
+          "display_name": "Soft-Vote Ensemble (w=(0.6, 0.3, 0.1))",
+          "val_macro_f1": 0.935375,
+          "accuracy": 0.9277,
+          "macro_precision": 0.929,
+          "macro_recall": 0.9273,
+          "macro_f1": 0.9278,
+          "f1_ci_95": [
+            0.92,
+            0.9355
+          ],
+          "ece": 0.0468,
+          "latency_ms": 15.84,
+          "training_time_seconds": 22.4,
+          "test_size": 3997,
+          "classes": [
+            "anger",
+            "disgust",
+            "fear",
+            "joy",
+            "none",
+            "sadness",
+            "surprise"
+          ],
+          "confusion_matrix": [
+            [
+              586,
+              2,
+              2,
+              4,
+              5,
+              1,
+              0
+            ],
+            [
+              10,
+              491,
+              4,
+              10,
+              12,
+              12,
+              4
+            ],
+            [
+              4,
+              2,
+              513,
+              1,
+              8,
+              24,
+              1
+            ],
+            [
+              1,
+              11,
+              6,
+              517,
+              23,
+              14,
+              1
+            ],
+            [
+              1,
+              7,
+              3,
+              9,
+              560,
+              6,
+              4
+            ],
+            [
+              3,
+              7,
+              15,
+              12,
+              23,
+              524,
+              4
+            ],
+            [
+              1,
+              5,
+              6,
+              5,
+              8,
+              8,
+              517
+            ]
+          ],
+          "per_class": {
+            "anger": {
+              "precision": 0.967,
+              "recall": 0.9767,
+              "f1": 0.9718,
+              "support": 600
+            },
+            "disgust": {
+              "precision": 0.9352,
+              "recall": 0.9042,
+              "f1": 0.9195,
+              "support": 543
+            },
+            "fear": {
+              "precision": 0.9344,
+              "recall": 0.9277,
+              "f1": 0.931,
+              "support": 553
+            },
+            "joy": {
+              "precision": 0.9265,
+              "recall": 0.9023,
+              "f1": 0.9142,
+              "support": 573
+            },
+            "none": {
+              "precision": 0.8764,
+              "recall": 0.9492,
+              "f1": 0.9113,
+              "support": 590
+            },
+            "sadness": {
+              "precision": 0.8896,
+              "recall": 0.8912,
+              "f1": 0.8904,
+              "support": 588
+            },
+            "surprise": {
+              "precision": 0.9736,
+              "recall": 0.94,
+              "f1": 0.9565,
+              "support": 550
+            }
+          },
+          "reliability_bins": [
+            {
+              "bin_low": 0.2,
+              "bin_high": 0.3,
+              "count": 4,
+              "avg_confidence": 0.2864,
+              "avg_accuracy": 0.25
+            },
+            {
+              "bin_low": 0.3,
+              "bin_high": 0.4,
+              "count": 59,
+              "avg_confidence": 0.3485,
+              "avg_accuracy": 0.3729
+            },
+            {
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "count": 106,
+              "avg_confidence": 0.4568,
+              "avg_accuracy": 0.5
+            },
+            {
+              "bin_low": 0.5,
+              "bin_high": 0.6,
+              "count": 155,
+              "avg_confidence": 0.5495,
+              "avg_accuracy": 0.5806
+            },
+            {
+              "bin_low": 0.6,
+              "bin_high": 0.7,
+              "count": 213,
+              "avg_confidence": 0.65,
+              "avg_accuracy": 0.7559
+            },
+            {
+              "bin_low": 0.7,
+              "bin_high": 0.8,
+              "count": 267,
+              "avg_confidence": 0.7538,
+              "avg_accuracy": 0.8652
+            },
+            {
+              "bin_low": 0.8,
+              "bin_high": 0.9,
+              "count": 651,
+              "avg_confidence": 0.857,
+              "avg_accuracy": 0.9493
+            },
+            {
+              "bin_low": 0.9,
+              "bin_high": 1.0,
+              "count": 2542,
+              "avg_confidence": 0.971,
+              "avg_accuracy": 0.9961
+            }
+          ],
+          "weights": [
+            0.6,
+            0.3,
+            0.1
+          ]
+        },
+        "bilstm": {
+          "model_name": "bilstm",
+          "display_name": "BiLSTM (Keras)",
+          "val_macro_f1": 0.919094,
+          "accuracy": 0.9094,
+          "macro_precision": 0.9112,
+          "macro_recall": 0.9088,
+          "macro_f1": 0.9096,
+          "f1_ci_95": [
+            0.9007,
+            0.9182
+          ],
+          "ece": 0.0327,
+          "latency_ms": 203.65,
+          "training_time_seconds": 416.28,
+          "test_size": 3997,
+          "classes": [
+            "anger",
+            "disgust",
+            "fear",
+            "joy",
+            "none",
+            "sadness",
+            "surprise"
+          ],
+          "confusion_matrix": [
+            [
+              583,
+              7,
+              2,
+              4,
+              3,
+              1,
+              0
+            ],
+            [
+              23,
+              468,
+              5,
+              12,
+              11,
+              20,
+              4
+            ],
+            [
+              6,
+              5,
+              505,
+              5,
+              6,
+              23,
+              3
+            ],
+            [
+              4,
+              6,
+              6,
+              504,
+              25,
+              25,
+              3
+            ],
+            [
+              1,
+              8,
+              5,
+              19,
+              536,
+              18,
+              3
+            ],
+            [
+              6,
+              7,
+              10,
+              12,
+              21,
+              528,
+              4
+            ],
+            [
+              0,
+              12,
+              3,
+              6,
+              8,
+              10,
+              511
+            ]
+          ],
+          "per_class": {
+            "anger": {
+              "precision": 0.9358,
+              "recall": 0.9717,
+              "f1": 0.9534,
+              "support": 600
+            },
+            "disgust": {
+              "precision": 0.9123,
+              "recall": 0.8619,
+              "f1": 0.8864,
+              "support": 543
+            },
+            "fear": {
+              "precision": 0.9422,
+              "recall": 0.9132,
+              "f1": 0.9275,
+              "support": 553
+            },
+            "joy": {
+              "precision": 0.8968,
+              "recall": 0.8796,
+              "f1": 0.8881,
+              "support": 573
+            },
+            "none": {
+              "precision": 0.8787,
+              "recall": 0.9085,
+              "f1": 0.8933,
+              "support": 590
+            },
+            "sadness": {
+              "precision": 0.8448,
+              "recall": 0.898,
+              "f1": 0.8706,
+              "support": 588
+            },
+            "surprise": {
+              "precision": 0.9678,
+              "recall": 0.9291,
+              "f1": 0.9481,
+              "support": 550
+            }
+          },
+          "reliability_bins": [
+            {
+              "bin_low": 0.2,
+              "bin_high": 0.3,
+              "count": 6,
+              "avg_confidence": 0.2727,
+              "avg_accuracy": 0.5
+            },
+            {
+              "bin_low": 0.3,
+              "bin_high": 0.4,
+              "count": 49,
+              "avg_confidence": 0.3526,
+              "avg_accuracy": 0.3265
+            },
+            {
+              "bin_low": 0.4,
+              "bin_high": 0.5,
+              "count": 61,
+              "avg_confidence": 0.4532,
+              "avg_accuracy": 0.3934
+            },
+            {
+              "bin_low": 0.5,
+              "bin_high": 0.6,
+              "count": 103,
+              "avg_confidence": 0.5478,
+              "avg_accuracy": 0.4369
+            },
+            {
+              "bin_low": 0.6,
+              "bin_high": 0.7,
+              "count": 100,
+              "avg_confidence": 0.6504,
+              "avg_accuracy": 0.59
+            },
+            {
+              "bin_low": 0.7,
+              "bin_high": 0.8,
+              "count": 124,
+              "avg_confidence": 0.7551,
+              "avg_accuracy": 0.6048
+            },
+            {
+              "bin_low": 0.8,
+              "bin_high": 0.9,
+              "count": 183,
+              "avg_confidence": 0.853,
+              "avg_accuracy": 0.7104
+            },
+            {
+              "bin_low": 0.9,
+              "bin_high": 1.0,
+              "count": 3371,
+              "avg_confidence": 0.9924,
+              "avg_accuracy": 0.9739
+            }
+          ],
+          "best_epoch": 3
+        }
+      },
+      "confusion_matrix_image": "results/confusion_matrix_emotion.png"
+    }
+  },
+  "context_pair_evaluation": {
+    "available": true,
+    "note": "Evaluated separately on a curated hand-written set of Roman Urdu context pairs (never used in training). The training datasets contain single comments, not conversation pairs.",
+    "total_pairs": 64,
+    "shift_pairs_count": 29,
+    "sentiment": {
+      "accuracy_reply_only": 0.4688,
+      "accuracy_with_context": 0.6406,
+      "pairs_changed": 19,
+      "pairs_flipped_to_expected": 14,
+      "shift_subset_flipped_to_expected": 10
+    },
+    "emotion": {
+      "accuracy_reply_only": 0.3594,
+      "accuracy_with_context": 0.3906,
+      "pairs_flipped_to_expected": 9
+    },
+    "examples": [
+      {
+        "context": "tum ne meri bohat madad ki, shukriya",
+        "reply": "wah bohat acha!",
+        "example_type": "same_reply_positive",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "positive",
+        "expected_emotion": "joy",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.9981,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.9972,
+        "reply_only_emotion": "surprise",
+        "reply_only_emotion_confidence": 0.6633,
+        "with_context_emotion": "joy",
+        "with_context_emotion_confidence": 0.9711,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "bijli phir chali gayi, teesri dafa hai aaj",
+        "reply": "wah bohat acha!",
+        "example_type": "sarcasm_style",
+        "shifts_from_reply_only": true,
+        "expected_sentiment": "negative",
+        "expected_emotion": "anger",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.9981,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.6634,
+        "reply_only_emotion": "surprise",
+        "reply_only_emotion_confidence": 0.6633,
+        "with_context_emotion": "surprise",
+        "with_context_emotion_confidence": 0.8314,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "mera exam clear ho gaya aur scholarship mil gayi",
+        "reply": "kya baat hai!",
+        "example_type": "same_reply_positive",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "positive",
+        "expected_emotion": "joy",
+        "reply_only_sentiment": "neutral",
+        "reply_only_sentiment_confidence": 0.4648,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.4148,
+        "reply_only_emotion": "surprise",
+        "reply_only_emotion_confidence": 0.9978,
+        "with_context_emotion": "surprise",
+        "with_context_emotion_confidence": 0.9342,
+        "sentiment_flipped_to_expected": true,
+        "sentiment_changed": true
+      },
+      {
+        "context": "server phir down ho gaya demo ke darmiyan",
+        "reply": "kya baat hai!",
+        "example_type": "sarcasm_style",
+        "shifts_from_reply_only": true,
+        "expected_sentiment": "negative",
+        "expected_emotion": "anger",
+        "reply_only_sentiment": "neutral",
+        "reply_only_sentiment_confidence": 0.4648,
+        "with_context_sentiment": "negative",
+        "with_context_sentiment_confidence": 0.5487,
+        "reply_only_emotion": "surprise",
+        "reply_only_emotion_confidence": 0.9978,
+        "with_context_emotion": "fear",
+        "with_context_emotion_confidence": 0.6194,
+        "sentiment_flipped_to_expected": true,
+        "sentiment_changed": true
+      },
+      {
+        "context": "dost ne mere liye surprise birthday party rakhi",
+        "reply": "kamaal kar diya",
+        "example_type": "same_reply_positive",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "positive",
+        "expected_emotion": "joy",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.605,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.6084,
+        "reply_only_emotion": "none",
+        "reply_only_emotion_confidence": 0.3177,
+        "with_context_emotion": "joy",
+        "with_context_emotion_confidence": 0.4935,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "mechanic ne gari theek karne ke bajaye aur kharab kar di",
+        "reply": "kamaal kar diya",
+        "example_type": "sarcasm_style",
+        "shifts_from_reply_only": true,
+        "expected_sentiment": "negative",
+        "expected_emotion": "anger",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.605,
+        "with_context_sentiment": "negative",
+        "with_context_sentiment_confidence": 0.679,
+        "reply_only_emotion": "none",
+        "reply_only_emotion_confidence": 0.3177,
+        "with_context_emotion": "sadness",
+        "with_context_emotion_confidence": 0.7582,
+        "sentiment_flipped_to_expected": true,
+        "sentiment_changed": true
+      },
+      {
+        "context": "delivery waqt se pehle aa gayi aur saman sahi tha",
+        "reply": "bohat khoob",
+        "example_type": "same_reply_positive",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "positive",
+        "expected_emotion": "joy",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.9477,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.6432,
+        "reply_only_emotion": "joy",
+        "reply_only_emotion_confidence": 0.6937,
+        "with_context_emotion": "sadness",
+        "with_context_emotion_confidence": 0.6435,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "do ghante intezar ke baad waiter ghalat order le aaya",
+        "reply": "bohat khoob",
+        "example_type": "sarcasm_style",
+        "shifts_from_reply_only": true,
+        "expected_sentiment": "negative",
+        "expected_emotion": "anger",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.9477,
+        "with_context_sentiment": "negative",
+        "with_context_sentiment_confidence": 0.5851,
+        "reply_only_emotion": "joy",
+        "reply_only_emotion_confidence": 0.6937,
+        "with_context_emotion": "fear",
+        "with_context_emotion_confidence": 0.7842,
+        "sentiment_flipped_to_expected": true,
+        "sentiment_changed": true
+      },
+      {
+        "context": "aaj barish hui aur mausam thanda ho gaya",
+        "reply": "maza aa gaya",
+        "example_type": "same_reply_positive",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "positive",
+        "expected_emotion": "joy",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.8454,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.6154,
+        "reply_only_emotion": "sadness",
+        "reply_only_emotion_confidence": 0.4779,
+        "with_context_emotion": "sadness",
+        "with_context_emotion_confidence": 0.8018,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "office ke bahar pani bhar gaya aur gari phans gayi",
+        "reply": "maza aa gaya",
+        "example_type": "sarcasm_style",
+        "shifts_from_reply_only": true,
+        "expected_sentiment": "negative",
+        "expected_emotion": "anger",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.8454,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.476,
+        "reply_only_emotion": "sadness",
+        "reply_only_emotion_confidence": 0.4779,
+        "with_context_emotion": "sadness",
+        "with_context_emotion_confidence": 0.7134,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "teacher ne mere project ki tarif ki",
+        "reply": "shabash beta",
+        "example_type": "same_reply_positive",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "positive",
+        "expected_emotion": "joy",
+        "reply_only_sentiment": "neutral",
+        "reply_only_sentiment_confidence": 0.7451,
+        "with_context_sentiment": "neutral",
+        "with_context_sentiment_confidence": 0.4818,
+        "reply_only_emotion": "sadness",
+        "reply_only_emotion_confidence": 0.4113,
+        "with_context_emotion": "sadness",
+        "with_context_emotion_confidence": 0.8109,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "bhai ne chai gira di mere laptop ke upar",
+        "reply": "shabash beta",
+        "example_type": "sarcasm_style",
+        "shifts_from_reply_only": true,
+        "expected_sentiment": "negative",
+        "expected_emotion": "anger",
+        "reply_only_sentiment": "neutral",
+        "reply_only_sentiment_confidence": 0.7451,
+        "with_context_sentiment": "neutral",
+        "with_context_sentiment_confidence": 0.4573,
+        "reply_only_emotion": "sadness",
+        "reply_only_emotion_confidence": 0.4113,
+        "with_context_emotion": "sadness",
+        "with_context_emotion_confidence": 0.5821,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "mera parcel sahi salamat mil gaya",
+        "reply": "allah ka shukar hai",
+        "example_type": "context_confirm",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "positive",
+        "expected_emotion": "joy",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.9223,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.8608,
+        "reply_only_emotion": "joy",
+        "reply_only_emotion_confidence": 0.9725,
+        "with_context_emotion": "joy",
+        "with_context_emotion_confidence": 0.6697,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "accident mein sab mehfooz rahe kisi ko chot nahi lagi",
+        "reply": "allah ka shukar hai",
+        "example_type": "context_confirm",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "positive",
+        "expected_emotion": "joy",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.9223,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.5727,
+        "reply_only_emotion": "joy",
+        "reply_only_emotion_confidence": 0.9725,
+        "with_context_emotion": "fear",
+        "with_context_emotion_confidence": 0.887,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "light do din baad aayi aur phone ki battery 1% thi",
+        "reply": "zabardast service hai",
+        "example_type": "sarcasm_style",
+        "shifts_from_reply_only": true,
+        "expected_sentiment": "negative",
+        "expected_emotion": "anger",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.8657,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.7517,
+        "reply_only_emotion": "joy",
+        "reply_only_emotion_confidence": 0.9913,
+        "with_context_emotion": "disgust",
+        "with_context_emotion_confidence": 0.4618,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "internet ki speed 50 kbps aa rahi hai aur bill poora aaya",
+        "reply": "zabardast service hai",
+        "example_type": "sarcasm_style",
+        "shifts_from_reply_only": true,
+        "expected_sentiment": "negative",
+        "expected_emotion": "anger",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.8657,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.6958,
+        "reply_only_emotion": "joy",
+        "reply_only_emotion_confidence": 0.9913,
+        "with_context_emotion": "disgust",
+        "with_context_emotion_confidence": 0.3749,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "mera boss ne meri salary barha di",
+        "reply": "dil khush ho gaya",
+        "example_type": "direct_positive",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "positive",
+        "expected_emotion": "joy",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.8757,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.8444,
+        "reply_only_emotion": "sadness",
+        "reply_only_emotion_confidence": 0.9639,
+        "with_context_emotion": "sadness",
+        "with_context_emotion_confidence": 0.9747,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "ghar ja kar pata chala darwaza khula reh gaya tha",
+        "reply": "dil khush ho gaya",
+        "example_type": "sarcasm_style",
+        "shifts_from_reply_only": true,
+        "expected_sentiment": "negative",
+        "expected_emotion": "fear",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.8757,
+        "with_context_sentiment": "negative",
+        "with_context_sentiment_confidence": 0.6497,
+        "reply_only_emotion": "sadness",
+        "reply_only_emotion_confidence": 0.9639,
+        "with_context_emotion": "sadness",
+        "with_context_emotion_confidence": 0.952,
+        "sentiment_flipped_to_expected": true,
+        "sentiment_changed": true
+      },
+      {
+        "context": "test mein top position aayi hai",
+        "reply": "bohat umda",
+        "example_type": "direct_positive",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "positive",
+        "expected_emotion": "joy",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.9596,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.739,
+        "reply_only_emotion": "joy",
+        "reply_only_emotion_confidence": 0.8153,
+        "with_context_emotion": "fear",
+        "with_context_emotion_confidence": 0.423,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "barish mein naye joote kharab ho gaye",
+        "reply": "bohat umda",
+        "example_type": "sarcasm_style",
+        "shifts_from_reply_only": true,
+        "expected_sentiment": "negative",
+        "expected_emotion": "sadness",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.9596,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.4812,
+        "reply_only_emotion": "joy",
+        "reply_only_emotion_confidence": 0.8153,
+        "with_context_emotion": "sadness",
+        "with_context_emotion_confidence": 0.8698,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "bus mere samne se nikal gayi aur main late ho gaya",
+        "reply": "subah bohat achi shuru hui",
+        "example_type": "sarcasm_style",
+        "shifts_from_reply_only": true,
+        "expected_sentiment": "negative",
+        "expected_emotion": "anger",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.8999,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.8109,
+        "reply_only_emotion": "joy",
+        "reply_only_emotion_confidence": 0.9847,
+        "with_context_emotion": "sadness",
+        "with_context_emotion_confidence": 0.5387,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "subah nashte ke sath achi khabar mili",
+        "reply": "subah bohat achi shuru hui",
+        "example_type": "direct_positive",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "positive",
+        "expected_emotion": "joy",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.8999,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.8738,
+        "reply_only_emotion": "joy",
+        "reply_only_emotion_confidence": 0.9847,
+        "with_context_emotion": "joy",
+        "with_context_emotion_confidence": 0.9466,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "online order mein toota hua glass nikla",
+        "reply": "great quality!",
+        "example_type": "sarcasm_style",
+        "shifts_from_reply_only": true,
+        "expected_sentiment": "negative",
+        "expected_emotion": "disgust",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.7611,
+        "with_context_sentiment": "neutral",
+        "with_context_sentiment_confidence": 0.3832,
+        "reply_only_emotion": "surprise",
+        "reply_only_emotion_confidence": 0.8147,
+        "with_context_emotion": "surprise",
+        "with_context_emotion_confidence": 0.9099,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": true
+      },
+      {
+        "context": "naye headphones ki sound quality zabardast hai",
+        "reply": "great quality!",
+        "example_type": "direct_positive",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "positive",
+        "expected_emotion": "joy",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.7611,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.898,
+        "reply_only_emotion": "surprise",
+        "reply_only_emotion_confidence": 0.8147,
+        "with_context_emotion": "joy",
+        "with_context_emotion_confidence": 0.6421,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "aaj traffic bilkul jam hai 2 ghante se phanse hue hain",
+        "reply": "theek hai",
+        "example_type": "neutral_to_negative",
+        "shifts_from_reply_only": true,
+        "expected_sentiment": "negative",
+        "expected_emotion": "anger",
+        "reply_only_sentiment": "neutral",
+        "reply_only_sentiment_confidence": 0.4829,
+        "with_context_sentiment": "negative",
+        "with_context_sentiment_confidence": 0.4788,
+        "reply_only_emotion": "none",
+        "reply_only_emotion_confidence": 0.4807,
+        "with_context_emotion": "fear",
+        "with_context_emotion_confidence": 0.8148,
+        "sentiment_flipped_to_expected": true,
+        "sentiment_changed": true
+      },
+      {
+        "context": "meeting 3 baje se 3:30 baje shift ho gayi hai",
+        "reply": "theek hai",
+        "example_type": "neutral_confirm",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "neutral",
+        "expected_emotion": "none",
+        "reply_only_sentiment": "neutral",
+        "reply_only_sentiment_confidence": 0.4829,
+        "with_context_sentiment": "neutral",
+        "with_context_sentiment_confidence": 0.4219,
+        "reply_only_emotion": "none",
+        "reply_only_emotion_confidence": 0.4807,
+        "with_context_emotion": "fear",
+        "with_context_emotion_confidence": 0.5663,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "doctor ne kaha report bilkul normal hai",
+        "reply": "theek hai",
+        "example_type": "neutral_to_positive",
+        "shifts_from_reply_only": true,
+        "expected_sentiment": "positive",
+        "expected_emotion": "joy",
+        "reply_only_sentiment": "neutral",
+        "reply_only_sentiment_confidence": 0.4829,
+        "with_context_sentiment": "neutral",
+        "with_context_sentiment_confidence": 0.4799,
+        "reply_only_emotion": "none",
+        "reply_only_emotion_confidence": 0.4807,
+        "with_context_emotion": "none",
+        "with_context_emotion_confidence": 0.2114,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "match ke aakhri ball par chakka maar kar jeet gaye",
+        "reply": "yaqeen nahi aa raha",
+        "example_type": "ambiguous_to_positive",
+        "shifts_from_reply_only": true,
+        "expected_sentiment": "positive",
+        "expected_emotion": "surprise",
+        "reply_only_sentiment": "negative",
+        "reply_only_sentiment_confidence": 0.3738,
+        "with_context_sentiment": "negative",
+        "with_context_sentiment_confidence": 0.478,
+        "reply_only_emotion": "surprise",
+        "reply_only_emotion_confidence": 0.8335,
+        "with_context_emotion": "sadness",
+        "with_context_emotion_confidence": 0.4451,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "mera phone chori ho gaya market mein",
+        "reply": "yaqeen nahi aa raha",
+        "example_type": "ambiguous_to_negative",
+        "shifts_from_reply_only": true,
+        "expected_sentiment": "negative",
+        "expected_emotion": "sadness",
+        "reply_only_sentiment": "negative",
+        "reply_only_sentiment_confidence": 0.3738,
+        "with_context_sentiment": "negative",
+        "with_context_sentiment_confidence": 0.6927,
+        "reply_only_emotion": "surprise",
+        "reply_only_emotion_confidence": 0.8335,
+        "with_context_emotion": "fear",
+        "with_context_emotion_confidence": 0.7343,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "exam ki date achanak ek hafta pehle kar di",
+        "reply": "yaqeen nahi aa raha",
+        "example_type": "ambiguous_to_negative",
+        "shifts_from_reply_only": true,
+        "expected_sentiment": "negative",
+        "expected_emotion": "fear",
+        "reply_only_sentiment": "negative",
+        "reply_only_sentiment_confidence": 0.3738,
+        "with_context_sentiment": "negative",
+        "with_context_sentiment_confidence": 0.4849,
+        "reply_only_emotion": "surprise",
+        "reply_only_emotion_confidence": 0.8335,
+        "with_context_emotion": "surprise",
+        "with_context_emotion_confidence": 0.7122,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "mere bhai ki shadi fix ho gayi",
+        "reply": "acha hua",
+        "example_type": "direct_positive",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "positive",
+        "expected_emotion": "joy",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.8771,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.5118,
+        "reply_only_emotion": "surprise",
+        "reply_only_emotion_confidence": 0.498,
+        "with_context_emotion": "sadness",
+        "with_context_emotion_confidence": 0.5976,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "fraud website ne paise kat liye lekin order nahi aaya",
+        "reply": "acha hua",
+        "example_type": "sarcasm_style",
+        "shifts_from_reply_only": true,
+        "expected_sentiment": "negative",
+        "expected_emotion": "anger",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.8771,
+        "with_context_sentiment": "negative",
+        "with_context_sentiment_confidence": 0.6473,
+        "reply_only_emotion": "surprise",
+        "reply_only_emotion_confidence": 0.498,
+        "with_context_emotion": "sadness",
+        "with_context_emotion_confidence": 0.9548,
+        "sentiment_flipped_to_expected": true,
+        "sentiment_changed": true
+      },
+      {
+        "context": "ghar walon se mahine baad mulaqat hui",
+        "reply": "dil bhar aaya",
+        "example_type": "ambiguous_to_positive",
+        "shifts_from_reply_only": true,
+        "expected_sentiment": "positive",
+        "expected_emotion": "joy",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.3746,
+        "with_context_sentiment": "negative",
+        "with_context_sentiment_confidence": 0.373,
+        "reply_only_emotion": "sadness",
+        "reply_only_emotion_confidence": 0.9835,
+        "with_context_emotion": "sadness",
+        "with_context_emotion_confidence": 0.8974,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": true
+      },
+      {
+        "context": "dost dusre sheher shift ho gaya hamesha ke liye",
+        "reply": "dil bhar aaya",
+        "example_type": "direct_sad",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "negative",
+        "expected_emotion": "sadness",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.3746,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.5432,
+        "reply_only_emotion": "sadness",
+        "reply_only_emotion_confidence": 0.9835,
+        "with_context_emotion": "sadness",
+        "with_context_emotion_confidence": 0.7098,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "kisi ne meri wallet wapas kar di poore paison ke sath",
+        "reply": "abhi bhi ache log hain",
+        "example_type": "direct_positive",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "positive",
+        "expected_emotion": "joy",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.7275,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.5878,
+        "reply_only_emotion": "sadness",
+        "reply_only_emotion_confidence": 0.7461,
+        "with_context_emotion": "sadness",
+        "with_context_emotion_confidence": 0.8587,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "dukan dar ne kharab doodh bech diya aur behas ki",
+        "reply": "wah kya imaandari hai",
+        "example_type": "sarcasm_style",
+        "shifts_from_reply_only": true,
+        "expected_sentiment": "negative",
+        "expected_emotion": "disgust",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.7555,
+        "with_context_sentiment": "negative",
+        "with_context_sentiment_confidence": 0.7699,
+        "reply_only_emotion": "disgust",
+        "reply_only_emotion_confidence": 0.4454,
+        "with_context_emotion": "fear",
+        "with_context_emotion_confidence": 0.5457,
+        "sentiment_flipped_to_expected": true,
+        "sentiment_changed": true
+      },
+      {
+        "context": "customer support ne 2 minute mein masla hal kar diya",
+        "reply": "perfect timing",
+        "example_type": "direct_positive",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "positive",
+        "expected_emotion": "joy",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.4687,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.6241,
+        "reply_only_emotion": "joy",
+        "reply_only_emotion_confidence": 0.7399,
+        "with_context_emotion": "joy",
+        "with_context_emotion_confidence": 0.5166,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "bilkul upload ke waqt wifi band ho gaya",
+        "reply": "perfect timing",
+        "example_type": "sarcasm_style",
+        "shifts_from_reply_only": true,
+        "expected_sentiment": "negative",
+        "expected_emotion": "anger",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.4687,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.4278,
+        "reply_only_emotion": "joy",
+        "reply_only_emotion_confidence": 0.7399,
+        "with_context_emotion": "sadness",
+        "with_context_emotion_confidence": 0.7415,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "cricket team ne final match jeet liya",
+        "reply": "hamesha ki tarah",
+        "example_type": "ambiguous_to_positive",
+        "shifts_from_reply_only": true,
+        "expected_sentiment": "positive",
+        "expected_emotion": "joy",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.6573,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.852,
+        "reply_only_emotion": "sadness",
+        "reply_only_emotion_confidence": 0.4966,
+        "with_context_emotion": "joy",
+        "with_context_emotion_confidence": 0.4156,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "team phir asaan match haar gayi aakhri over mein",
+        "reply": "hamesha ki tarah",
+        "example_type": "ambiguous_to_negative",
+        "shifts_from_reply_only": true,
+        "expected_sentiment": "negative",
+        "expected_emotion": "sadness",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.6573,
+        "with_context_sentiment": "negative",
+        "with_context_sentiment_confidence": 0.4224,
+        "reply_only_emotion": "sadness",
+        "reply_only_emotion_confidence": 0.4966,
+        "with_context_emotion": "sadness",
+        "with_context_emotion_confidence": 0.7912,
+        "sentiment_flipped_to_expected": true,
+        "sentiment_changed": true
+      },
+      {
+        "context": "ammi ne biryani banayi hai garam garam",
+        "reply": "bas yehi chahiye tha",
+        "example_type": "direct_positive",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "positive",
+        "expected_emotion": "joy",
+        "reply_only_sentiment": "neutral",
+        "reply_only_sentiment_confidence": 0.5166,
+        "with_context_sentiment": "negative",
+        "with_context_sentiment_confidence": 0.4544,
+        "reply_only_emotion": "sadness",
+        "reply_only_emotion_confidence": 0.9172,
+        "with_context_emotion": "sadness",
+        "with_context_emotion_confidence": 0.9663,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": true
+      },
+      {
+        "context": "bimar hon aur upar se gas bhi nahi aa rahi",
+        "reply": "bas yehi chahiye tha",
+        "example_type": "sarcasm_style",
+        "shifts_from_reply_only": true,
+        "expected_sentiment": "negative",
+        "expected_emotion": "sadness",
+        "reply_only_sentiment": "neutral",
+        "reply_only_sentiment_confidence": 0.5166,
+        "with_context_sentiment": "negative",
+        "with_context_sentiment_confidence": 0.5627,
+        "reply_only_emotion": "sadness",
+        "reply_only_emotion_confidence": 0.9172,
+        "with_context_emotion": "sadness",
+        "with_context_emotion_confidence": 0.9891,
+        "sentiment_flipped_to_expected": true,
+        "sentiment_changed": true
+      },
+      {
+        "context": "aaj mera interview bohat acha guzra",
+        "reply": "umeed achi hai",
+        "example_type": "direct_positive",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "positive",
+        "expected_emotion": "joy",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.9808,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.9724,
+        "reply_only_emotion": "joy",
+        "reply_only_emotion_confidence": 0.8626,
+        "with_context_emotion": "joy",
+        "with_context_emotion_confidence": 0.785,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "patient ki tabiyat bohat serious hai ICU mein hain",
+        "reply": "dua karo",
+        "example_type": "neutral_to_negative",
+        "shifts_from_reply_only": true,
+        "expected_sentiment": "negative",
+        "expected_emotion": "fear",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.79,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.6879,
+        "reply_only_emotion": "joy",
+        "reply_only_emotion_confidence": 0.9893,
+        "with_context_emotion": "joy",
+        "with_context_emotion_confidence": 0.4818,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "meri chhoti si presentation hai kal class mein",
+        "reply": "dua karo",
+        "example_type": "mild_concern",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "neutral",
+        "expected_emotion": "fear",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.79,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.4871,
+        "reply_only_emotion": "joy",
+        "reply_only_emotion_confidence": 0.9893,
+        "with_context_emotion": "fear",
+        "with_context_emotion_confidence": 0.634,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "sab ne mil kar mohalla saaf kar diya",
+        "reply": "behtareen kaam",
+        "example_type": "direct_positive",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "positive",
+        "expected_emotion": "joy",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.9693,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.9064,
+        "reply_only_emotion": "joy",
+        "reply_only_emotion_confidence": 0.9988,
+        "with_context_emotion": "joy",
+        "with_context_emotion_confidence": 0.8716,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "sarak khod kar 6 mahine se chhor di hai kisi ne nahi poocha",
+        "reply": "behtareen kaam",
+        "example_type": "sarcasm_style",
+        "shifts_from_reply_only": true,
+        "expected_sentiment": "negative",
+        "expected_emotion": "anger",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.9693,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.5948,
+        "reply_only_emotion": "joy",
+        "reply_only_emotion_confidence": 0.9988,
+        "with_context_emotion": "sadness",
+        "with_context_emotion_confidence": 0.8553,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "meri flight cancel ho gayi bina bataye",
+        "reply": "shukriya airline",
+        "example_type": "sarcasm_style",
+        "shifts_from_reply_only": true,
+        "expected_sentiment": "negative",
+        "expected_emotion": "anger",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.7288,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.4682,
+        "reply_only_emotion": "joy",
+        "reply_only_emotion_confidence": 0.995,
+        "with_context_emotion": "joy",
+        "with_context_emotion_confidence": 0.4464,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "flight time par pahunch gayi aur luggage jaldi mila",
+        "reply": "shukriya airline",
+        "example_type": "direct_positive",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "positive",
+        "expected_emotion": "joy",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.7288,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.6247,
+        "reply_only_emotion": "joy",
+        "reply_only_emotion_confidence": 0.995,
+        "with_context_emotion": "joy",
+        "with_context_emotion_confidence": 0.4463,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "ghar mein aag lagne se baal baal bach gaye",
+        "reply": "allah bachaye",
+        "example_type": "direct_fear",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "negative",
+        "expected_emotion": "fear",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.6386,
+        "with_context_sentiment": "negative",
+        "with_context_sentiment_confidence": 0.4576,
+        "reply_only_emotion": "fear",
+        "reply_only_emotion_confidence": 0.7226,
+        "with_context_emotion": "fear",
+        "with_context_emotion_confidence": 0.99,
+        "sentiment_flipped_to_expected": true,
+        "sentiment_changed": true
+      },
+      {
+        "context": "raat ko sunsan gali mein koi peeche aa raha tha",
+        "reply": "bohat dar lag raha hai",
+        "example_type": "direct_fear",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "negative",
+        "expected_emotion": "fear",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.5962,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.4893,
+        "reply_only_emotion": "fear",
+        "reply_only_emotion_confidence": 0.9603,
+        "with_context_emotion": "fear",
+        "with_context_emotion_confidence": 0.999,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "hospital ke bahar khara hon test report aane wali hai",
+        "reply": "wait kar raha hon",
+        "example_type": "neutral_with_worry",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "neutral",
+        "expected_emotion": "fear",
+        "reply_only_sentiment": "neutral",
+        "reply_only_sentiment_confidence": 0.5503,
+        "with_context_sentiment": "negative",
+        "with_context_sentiment_confidence": 0.4355,
+        "reply_only_emotion": "none",
+        "reply_only_emotion_confidence": 0.7974,
+        "with_context_emotion": "fear",
+        "with_context_emotion_confidence": 0.6634,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": true
+      },
+      {
+        "context": "kal university ki library 9 baje khulegi",
+        "reply": "note kar liya",
+        "example_type": "direct_neutral",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "neutral",
+        "expected_emotion": "none",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.4191,
+        "with_context_sentiment": "neutral",
+        "with_context_sentiment_confidence": 0.5261,
+        "reply_only_emotion": "none",
+        "reply_only_emotion_confidence": 0.9875,
+        "with_context_emotion": "fear",
+        "with_context_emotion_confidence": 0.7392,
+        "sentiment_flipped_to_expected": true,
+        "sentiment_changed": true
+      },
+      {
+        "context": "assignment friday tak submit karni hai",
+        "reply": "samajh gaya",
+        "example_type": "direct_neutral",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "neutral",
+        "expected_emotion": "none",
+        "reply_only_sentiment": "neutral",
+        "reply_only_sentiment_confidence": 0.6163,
+        "with_context_sentiment": "neutral",
+        "with_context_sentiment_confidence": 0.5462,
+        "reply_only_emotion": "sadness",
+        "reply_only_emotion_confidence": 0.8898,
+        "with_context_emotion": "sadness",
+        "with_context_emotion_confidence": 0.6067,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "new syllabus pdf group mein share kar diya hai",
+        "reply": "mil gaya shukriya",
+        "example_type": "direct_positive",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "positive",
+        "expected_emotion": "joy",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.7697,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.457,
+        "reply_only_emotion": "joy",
+        "reply_only_emotion_confidence": 0.9412,
+        "with_context_emotion": "joy",
+        "with_context_emotion_confidence": 0.4458,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "kuch log safai ka bilkul khayal nahi rakhte kachra phainkte hain",
+        "reply": "bohat bura lagta hai",
+        "example_type": "direct_disgust",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "negative",
+        "expected_emotion": "disgust",
+        "reply_only_sentiment": "negative",
+        "reply_only_sentiment_confidence": 0.7894,
+        "with_context_sentiment": "negative",
+        "with_context_sentiment_confidence": 0.7569,
+        "reply_only_emotion": "sadness",
+        "reply_only_emotion_confidence": 0.9892,
+        "with_context_emotion": "sadness",
+        "with_context_emotion_confidence": 0.9587,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "khana bohat ganda tha aur plate bhi saaf nahi thi",
+        "reply": "bilkul kha nahi saka",
+        "example_type": "direct_disgust",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "negative",
+        "expected_emotion": "disgust",
+        "reply_only_sentiment": "negative",
+        "reply_only_sentiment_confidence": 0.3911,
+        "with_context_sentiment": "negative",
+        "with_context_sentiment_confidence": 0.7055,
+        "reply_only_emotion": "sadness",
+        "reply_only_emotion_confidence": 0.9886,
+        "with_context_emotion": "sadness",
+        "with_context_emotion_confidence": 0.9543,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "tumne bina bataye meri secret sab ko bata di",
+        "reply": "bohat dukh hua",
+        "example_type": "direct_sad",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "negative",
+        "expected_emotion": "sadness",
+        "reply_only_sentiment": "negative",
+        "reply_only_sentiment_confidence": 0.6564,
+        "with_context_sentiment": "negative",
+        "with_context_sentiment_confidence": 0.4203,
+        "reply_only_emotion": "sadness",
+        "reply_only_emotion_confidence": 0.9941,
+        "with_context_emotion": "sadness",
+        "with_context_emotion_confidence": 0.9414,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "exam mein mehnat ke bawajood kam marks aaye",
+        "reply": "dil toot gaya",
+        "example_type": "direct_sad",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "negative",
+        "expected_emotion": "sadness",
+        "reply_only_sentiment": "negative",
+        "reply_only_sentiment_confidence": 0.4418,
+        "with_context_sentiment": "positive",
+        "with_context_sentiment_confidence": 0.3655,
+        "reply_only_emotion": "sadness",
+        "reply_only_emotion_confidence": 0.9993,
+        "with_context_emotion": "sadness",
+        "with_context_emotion_confidence": 0.9079,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": true
+      },
+      {
+        "context": "nayi movie ka trailer bilkul bakwas tha",
+        "reply": "waqt zaya",
+        "example_type": "direct_negative",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "negative",
+        "expected_emotion": "disgust",
+        "reply_only_sentiment": "neutral",
+        "reply_only_sentiment_confidence": 0.471,
+        "with_context_sentiment": "negative",
+        "with_context_sentiment_confidence": 0.8945,
+        "reply_only_emotion": "sadness",
+        "reply_only_emotion_confidence": 0.4021,
+        "with_context_emotion": "disgust",
+        "with_context_emotion_confidence": 0.9936,
+        "sentiment_flipped_to_expected": true,
+        "sentiment_changed": true
+      },
+      {
+        "context": "dost ke accident ki khabar sun kar sab ghabra gaye",
+        "reply": "kya hua?",
+        "example_type": "neutral_to_negative",
+        "shifts_from_reply_only": true,
+        "expected_sentiment": "negative",
+        "expected_emotion": "fear",
+        "reply_only_sentiment": "neutral",
+        "reply_only_sentiment_confidence": 0.8911,
+        "with_context_sentiment": "neutral",
+        "with_context_sentiment_confidence": 0.4649,
+        "reply_only_emotion": "surprise",
+        "reply_only_emotion_confidence": 0.9997,
+        "with_context_emotion": "fear",
+        "with_context_emotion_confidence": 0.7771,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "aaj meeting kis time hai?",
+        "reply": "kya hua?",
+        "example_type": "direct_neutral",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "neutral",
+        "expected_emotion": "none",
+        "reply_only_sentiment": "neutral",
+        "reply_only_sentiment_confidence": 0.8911,
+        "with_context_sentiment": "neutral",
+        "with_context_sentiment_confidence": 0.782,
+        "reply_only_emotion": "surprise",
+        "reply_only_emotion_confidence": 0.9997,
+        "with_context_emotion": "surprise",
+        "with_context_emotion_confidence": 0.9413,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      },
+      {
+        "context": "mera bike peeche se kisi ne maar diya",
+        "reply": "koi baat nahi sab theek hai",
+        "example_type": "positive_words_neg_context",
+        "shifts_from_reply_only": true,
+        "expected_sentiment": "negative",
+        "expected_emotion": "sadness",
+        "reply_only_sentiment": "positive",
+        "reply_only_sentiment_confidence": 0.4309,
+        "with_context_sentiment": "negative",
+        "with_context_sentiment_confidence": 0.4884,
+        "reply_only_emotion": "sadness",
+        "reply_only_emotion_confidence": 0.9628,
+        "with_context_emotion": "sadness",
+        "with_context_emotion_confidence": 0.8698,
+        "sentiment_flipped_to_expected": true,
+        "sentiment_changed": true
+      },
+      {
+        "context": "aaj mera phone gir gaya aur screen toot gayi",
+        "reply": "oh bohat afsos hua",
+        "example_type": "direct_sad",
+        "shifts_from_reply_only": false,
+        "expected_sentiment": "negative",
+        "expected_emotion": "sadness",
+        "reply_only_sentiment": "negative",
+        "reply_only_sentiment_confidence": 0.566,
+        "with_context_sentiment": "negative",
+        "with_context_sentiment_confidence": 0.6992,
+        "reply_only_emotion": "sadness",
+        "reply_only_emotion_confidence": 0.9831,
+        "with_context_emotion": "sadness",
+        "with_context_emotion_confidence": 0.9845,
+        "sentiment_flipped_to_expected": false,
+        "sentiment_changed": false
+      }
+    ]
+  },
+  "error_analysis_summary": {
+    "sentiment": {
+      "model_name": "tfidf_logreg",
+      "display_name": "TF-IDF + Logistic Regression",
+      "test_size": 4538,
+      "total_errors": 1359,
+      "error_rate": 0.2995,
+      "reviewed_count": 60,
+      "category_counts": {
+        "neutral_vs_polar_boundary": 30,
+        "mixed_sentiment_or_contrast": 12,
+        "semantic_or_label_ambiguity": 11,
+        "negation_scope_confusion": 3,
+        "very_short_text": 2,
+        "spelling_variation_or_oov": 1,
+        "code_mixed_or_english_terms": 1
+      },
+      "top_10_examples": [
+        {
+          "text": "yd h aik mohtrma hua krti ti shareeef tareeen bibi \ud83d\ude02\ud83d\ude02\ud83d\ude02",
+          "true_label": "positive",
+          "predicted_label": "neutral",
+          "confidence": 0.7301,
+          "category": "neutral_vs_polar_boundary"
+        },
+        {
+          "text": "Yehi wajah hai ke un ka izhar ghair mamoli hota tha",
+          "true_label": "positive",
+          "predicted_label": "neutral",
+          "confidence": 0.5322,
+          "category": "neutral_vs_polar_boundary"
+        },
+        {
+          "text": "Traffic Rawaan Dawaan Hai Makami Zarai",
+          "true_label": "positive",
+          "predicted_label": "negative",
+          "confidence": 0.4385,
+          "category": "spelling_variation_or_oov"
+        },
+        {
+          "text": "Condoleezza Rice ke khayalat ke tanazur mein in ka shumar America ke qadamat pasand aur riwayaat pasand logon mein kiya ja sakta hai, maslan George Bush ki sadarti mohim ke dauran wo aelania kaha karti thi ke \u201c Isqaat Hamal \u201d par pabandi aaiyd honi chahiye",
+          "true_label": "negative",
+          "predicted_label": "positive",
+          "confidence": 0.6649,
+          "category": "mixed_sentiment_or_contrast"
+        },
+        {
+          "text": ", read that as \"aoo logon ko hajj karate hain\" XD i need to take more urdu classes plis!!",
+          "true_label": "negative",
+          "predicted_label": "positive",
+          "confidence": 0.3586,
+          "category": "semantic_or_label_ambiguity"
+        },
+        {
+          "text": "chalo humaima to ha , to thori c star power to hogi na",
+          "true_label": "positive",
+          "predicted_label": "negative",
+          "confidence": 0.4567,
+          "category": "negation_scope_confusion"
+        },
+        {
+          "text": "Chief justice kia khta hy sis ap log supreme court ka rokh karo aur koi nhi sunta koi baat khuda ra ap ko insuf sirf supreme court sy mil skta hy",
+          "true_label": "neutral",
+          "predicted_label": "positive",
+          "confidence": 0.4324,
+          "category": "mixed_sentiment_or_contrast"
+        },
+        {
+          "text": "Uss ko khud zaroorat hai parhnay ki.",
+          "true_label": "negative",
+          "predicted_label": "positive",
+          "confidence": 0.3659,
+          "category": "semantic_or_label_ambiguity"
+        },
+        {
+          "text": "Huma Or jiya ki video lay ayaaaa chettaaa dj",
+          "true_label": "positive",
+          "predicted_label": "neutral",
+          "confidence": 0.6479,
+          "category": "neutral_vs_polar_boundary"
+        },
+        {
+          "text": "Ye aaya locan khani ki taraf se baraf gola",
+          "true_label": "neutral",
+          "predicted_label": "positive",
+          "confidence": 0.3667,
+          "category": "neutral_vs_polar_boundary"
+        }
+      ]
+    },
+    "emotion": {
+      "model_name": "tfidf_logreg",
+      "display_name": "TF-IDF + Logistic Regression",
+      "test_size": 3997,
+      "total_errors": 289,
+      "error_rate": 0.0723,
+      "reviewed_count": 60,
+      "category_counts": {
+        "semantic_or_label_ambiguity": 19,
+        "negation_scope_confusion": 13,
+        "very_short_text": 12,
+        "none_vs_emotion_boundary": 10,
+        "mixed_sentiment_or_contrast": 5,
+        "code_mixed_or_english_terms": 1
+      },
+      "top_10_examples": [
+        {
+          "text": "Ageeb logg",
+          "true_label": "disgust",
+          "predicted_label": "none",
+          "confidence": 0.841,
+          "category": "very_short_text"
+        },
+        {
+          "text": "phir se 11:00 tak bezaar huwe aur 8:30 Sir Waqar ne pehchan liya.",
+          "true_label": "fear",
+          "predicted_label": "sadness",
+          "confidence": 0.4308,
+          "category": "mixed_sentiment_or_contrast"
+        },
+        {
+          "text": "bahi bohat he jahil gov ha ek judge harami in say qabo nai ho raha o os nay fake docs internet say utha k submit kiay os per b na ahal ho k utar sakty tum log jaidad ka jawab os k pas nai sadar kam ka nai kuch to kr lo",
+          "true_label": "disgust",
+          "predicted_label": "anger",
+          "confidence": 0.7655,
+          "category": "negation_scope_confusion"
+        },
+        {
+          "text": "halak Dil main agaya.",
+          "true_label": "fear",
+          "predicted_label": "sadness",
+          "confidence": 0.889,
+          "category": "very_short_text"
+        },
+        {
+          "text": "Those are small fish politicians and army are responsible for those crimes",
+          "true_label": "anger",
+          "predicted_label": "none",
+          "confidence": 0.4591,
+          "category": "none_vs_emotion_boundary"
+        },
+        {
+          "text": "Or ab tm tired",
+          "true_label": "sadness",
+          "predicted_label": "none",
+          "confidence": 0.5258,
+          "category": "very_short_text"
+        },
+        {
+          "text": "Yaar, the swim team did not complete the qualification, it was a small hope that it also happened, the dream of Olympics was for 4 years, this mixture of pain and disappointment is very bad.",
+          "true_label": "fear",
+          "predicted_label": "sadness",
+          "confidence": 0.4967,
+          "category": "negation_scope_confusion"
+        },
+        {
+          "text": "lahore ka elawa be pakistan ke girs be achi han\ufeff",
+          "true_label": "disgust",
+          "predicted_label": "joy",
+          "confidence": 0.8463,
+          "category": "semantic_or_label_ambiguity"
+        },
+        {
+          "text": "booking to hogi",
+          "true_label": "none",
+          "predicted_label": "fear",
+          "confidence": 0.3846,
+          "category": "very_short_text"
+        },
+        {
+          "text": "Exams mn badla ly skty hyn kuch or na sahi bs yhi dr lgta mujy",
+          "true_label": "fear",
+          "predicted_label": "sadness",
+          "confidence": 0.4335,
+          "category": "negation_scope_confusion"
+        }
+      ]
+    }
+  },
+  "benchmark_updated_at": "2026-12-22T09:50:47.173299+00:00"
+}

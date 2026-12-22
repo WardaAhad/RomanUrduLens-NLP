@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>About</h1>
+    <p>Architecture, datasets &amp; specs</p>
+  </div>
+  <div class="meta-row">
+    <span class="meta-chip">Stack: <strong>Flask · Sklearn · Keras</strong></span>
+    <span class="meta-chip">Runtime: <strong>Local CPU</strong></span>
+  </div>
+</div>
+
+<!-- Architecture Tiles -->
+<section class="grid-4" style="margin-bottom: 18px;">
+  <div class="stat-tile">
+    <div class="stat-label">Preprocessing</div>
+    <div class="stat-value" style="font-size: 19px;">v{{ preprocessing_version }}</div>
+    <div class="stat-sub">URL · Emoji · Repeats · Negation</div>
+  </div>
+  <div class="stat-tile">
+    <div class="stat-label">Baseline</div>
+    <div class="stat-value" style="font-size: 19px;">TF-IDF</div>
+    <div class="stat-sub">Word (1–2) + Char (3–5)</div>
+  </div>
+  <div class="stat-tile">
+    <div class="stat-label">Deep Model</div>
+    <div class="stat-value" style="font-size: 19px;">BiLSTM</div>
+    <div class="stat-sub">128d · Dropout 0.4 · CPU</div>
+  </div>
+  <div class="stat-tile">
+    <div class="stat-label">Live Selection</div>
+    <div class="stat-value" style="font-size: 19px;">Val F1</div>
+    <div class="stat-sub">Locked held-out test split</div>
+  </div>
+</section>
+
+<!-- Datasets Table -->
+<div class="card">
+  <div class="card-head">
+    <h2>Datasets</h2>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Task</th>
+          <th>Source</th>
+          <th class="num">Raw / Clean</th>
+          <th>Licence</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Sentiment</strong></td>
+          <td><a href="https://huggingface.co/datasets/junaid008/pak_roman_urdu_sentiment" target="_blank" rel="noopener">pak_roman_urdu_sentiment</a></td>
+          <td class="num">{% if audit %}{{ "{:,}".format(audit.sentiment.raw_rows) }} / {{ "{:,}".format(audit.sentiment.rows_after_dedup_and_cleaning) }}{% else %}—{% endif %}</td>
+          <td>CC BY 4.0</td>
+          <td>UCI 458 + RUSAD 854 · metadata dropped</td>
+        </tr>
+        <tr>
+          <td><strong>Emotion</strong></td>
+          <td><a href="https://huggingface.co/datasets/Khubaib01/RUEmoCorp" target="_blank" rel="noopener">RUEmoCorp</a></td>
+          <td class="num">{% if audit %}{{ "{:,}".format(audit.emotion.raw_rows) }} / {{ "{:,}".format(audit.emotion.rows_after_dedup_and_cleaning) }}{% else %}—{% endif %}</td>
+          <td>CC BY 4.0</td>
+          <td>Gold subset · <code>happy→joy</code>, <code>sad→sadness</code></td>
+        </tr>
+        <tr>
+          <td><strong>Context Eval</strong></td>
+          <td><code>data/context_pairs.csv</code></td>
+          <td class="num">64 pairs</td>
+          <td>MIT</td>
+          <td>Eval &amp; demo only · not in training</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Pipeline Specs + Limitations/Privacy -->
+<section class="section-gap grid-2">
+  <div class="card">
+    <div class="card-head"><h2>Pipeline Specs</h2></div>
+    <ul class="check-list">
+      <li><span class="check-dot"></span>Lowercase, remove URLs, emails &amp; <code>@mentions</code></li>
+      <li><span class="check-dot"></span>Map emojis to tokens (<code>emoji_angry</code>, <code>emoji_love</code>)</li>
+      <li><span class="check-dot"></span>Collapse 3+ char repeats to 2 (<code>bohaaaat → bohaat</code>)</li>
+      <li><span class="check-dot"></span>Preserve <code>!</code>, <code>?</code> and negations (<code>nahi</code>, <code>na</code>, <code>mat</code>)</li>
+      <li><span class="check-dot"></span>Conservative spelling normalization map</li>
+      <li><span class="check-dot"></span>Context format: <code>[CONTEXT] ... [REPLY] ...</code></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>Limits &amp; Privacy</h2></div>
+    <ul class="check-list">
+      <li><span class="check-dot warn"></span>No sarcasm detection claim</li>
+      <li><span class="check-dot warn"></span>Single-comment primary training data</li>
+      <li><span class="check-dot warn"></span>Sensitive to short or heavily misspelled inputs</li>
+      <li><span class="check-dot"></span>Runs 100% locally at <code>127.0.0.1:5000</code></li>
+      <li><span class="check-dot"></span>Zero external APIs, DB, login or tracking</li>
+      <li><span class="check-dot"></span>Bulk CSV processed strictly in memory</li>
+    </ul>
+  </div>
+</section>
+
+<!-- References -->
+<div class="card section-gap">
+  <div class="card-head"><h2>References</h2></div>
+  <ol class="ref-list">
+    <li>UCI Roman Urdu Data Set (458) &amp; RUSAD (854) via <a href="https://huggingface.co/datasets/junaid008/pak_roman_urdu_sentiment" target="_blank" rel="noopener">Hugging Face</a> (CC BY 4.0)</li>
+    <li>RUEmoCorp — <a href="https://huggingface.co/datasets/Khubaib01/RUEmoCorp" target="_blank" rel="noopener">Hugging Face</a> · doi:10.7910/DVN/BPWHOZ</li>
+    <li>Ekman, P. (1992). <em>Cognition &amp; Emotion</em>, 6(3–4), 169–200</li>
+    <li>Conneau et al. (2020). XLM-RoBERTa. ACL 2020, arXiv:1911.02116</li>
+    <li><a href="https://flask.palletsprojects.com" target="_blank" rel="noopener">Flask</a> · <a href="https://scikit-learn.org/stable/" target="_blank" rel="noopener">scikit-learn</a></li>
+  </ol>
+</div>
+{% endblock %}

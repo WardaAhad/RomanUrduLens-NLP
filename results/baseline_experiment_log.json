@@ -1,0 +1,282 @@
+{
+  "random_seed": 42,
+  "preprocessing_version": "1.0.0",
+  "sentiment": {
+    "task": "sentiment",
+    "model_name": "tfidf_logreg",
+    "artifact_path": "models\\sentiment_baseline.joblib",
+    "preprocessing_version": "1.0.0",
+    "train_size": 21172,
+    "val_size": 4537,
+    "best_params": {
+      "max_features": 50000,
+      "use_stopwords": true,
+      "C": 0.5,
+      "val_macro_f1": 0.695105,
+      "val_accuracy": 0.696716
+    },
+    "val_macro_f1": 0.695105,
+    "val_accuracy": 0.696716,
+    "training_time_seconds": 240.81,
+    "classes": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "experiments": [
+      {
+        "max_features": 20000,
+        "use_stopwords": false,
+        "C": 0.5,
+        "val_macro_f1": 0.688272,
+        "val_accuracy": 0.689883
+      },
+      {
+        "max_features": 20000,
+        "use_stopwords": false,
+        "C": 1.0,
+        "val_macro_f1": 0.686168,
+        "val_accuracy": 0.68812
+      },
+      {
+        "max_features": 20000,
+        "use_stopwords": false,
+        "C": 4.0,
+        "val_macro_f1": 0.677621,
+        "val_accuracy": 0.679524
+      },
+      {
+        "max_features": 20000,
+        "use_stopwords": false,
+        "C": 10.0,
+        "val_macro_f1": 0.661151,
+        "val_accuracy": 0.663654
+      },
+      {
+        "max_features": 20000,
+        "use_stopwords": true,
+        "C": 0.5,
+        "val_macro_f1": 0.689541,
+        "val_accuracy": 0.690985
+      },
+      {
+        "max_features": 20000,
+        "use_stopwords": true,
+        "C": 1.0,
+        "val_macro_f1": 0.685612,
+        "val_accuracy": 0.687459
+      },
+      {
+        "max_features": 20000,
+        "use_stopwords": true,
+        "C": 4.0,
+        "val_macro_f1": 0.673105,
+        "val_accuracy": 0.675336
+      },
+      {
+        "max_features": 20000,
+        "use_stopwords": true,
+        "C": 10.0,
+        "val_macro_f1": 0.661004,
+        "val_accuracy": 0.663654
+      },
+      {
+        "max_features": 50000,
+        "use_stopwords": false,
+        "C": 0.5,
+        "val_macro_f1": 0.6943,
+        "val_accuracy": 0.696055
+      },
+      {
+        "max_features": 50000,
+        "use_stopwords": false,
+        "C": 1.0,
+        "val_macro_f1": 0.694132,
+        "val_accuracy": 0.696055
+      },
+      {
+        "max_features": 50000,
+        "use_stopwords": false,
+        "C": 4.0,
+        "val_macro_f1": 0.684722,
+        "val_accuracy": 0.686797
+      },
+      {
+        "max_features": 50000,
+        "use_stopwords": false,
+        "C": 10.0,
+        "val_macro_f1": 0.678518,
+        "val_accuracy": 0.680846
+      },
+      {
+        "max_features": 50000,
+        "use_stopwords": true,
+        "C": 0.5,
+        "val_macro_f1": 0.695105,
+        "val_accuracy": 0.696716
+      },
+      {
+        "max_features": 50000,
+        "use_stopwords": true,
+        "C": 1.0,
+        "val_macro_f1": 0.691194,
+        "val_accuracy": 0.692969
+      },
+      {
+        "max_features": 50000,
+        "use_stopwords": true,
+        "C": 4.0,
+        "val_macro_f1": 0.683295,
+        "val_accuracy": 0.685475
+      },
+      {
+        "max_features": 50000,
+        "use_stopwords": true,
+        "C": 10.0,
+        "val_macro_f1": 0.676299,
+        "val_accuracy": 0.678863
+      }
+    ]
+  },
+  "emotion": {
+    "task": "emotion",
+    "model_name": "tfidf_logreg",
+    "artifact_path": "models\\emotion_baseline.joblib",
+    "preprocessing_version": "1.0.0",
+    "train_size": 18652,
+    "val_size": 3997,
+    "best_params": {
+      "max_features": 20000,
+      "use_stopwords": false,
+      "C": 10.0,
+      "val_macro_f1": 0.933907,
+      "val_accuracy": 0.9337
+    },
+    "val_macro_f1": 0.933907,
+    "val_accuracy": 0.9337,
+    "training_time_seconds": 235.74,
+    "classes": [
+      "anger",
+      "disgust",
+      "fear",
+      "joy",
+      "none",
+      "sadness",
+      "surprise"
+    ],
+    "experiments": [
+      {
+        "max_features": 20000,
+        "use_stopwords": false,
+        "C": 0.5,
+        "val_macro_f1": 0.918367,
+        "val_accuracy": 0.918189
+      },
+      {
+        "max_features": 20000,
+        "use_stopwords": false,
+        "C": 1.0,
+        "val_macro_f1": 0.925082,
+        "val_accuracy": 0.924944
+      },
+      {
+        "max_features": 20000,
+        "use_stopwords": false,
+        "C": 4.0,
+        "val_macro_f1": 0.933165,
+        "val_accuracy": 0.93295
+      },
+      {
+        "max_features": 20000,
+        "use_stopwords": false,
+        "C": 10.0,
+        "val_macro_f1": 0.933907,
+        "val_accuracy": 0.9337
+      },
+      {
+        "max_features": 20000,
+        "use_stopwords": true,
+        "C": 0.5,
+        "val_macro_f1": 0.918356,
+        "val_accuracy": 0.918189
+      },
+      {
+        "max_features": 20000,
+        "use_stopwords": true,
+        "C": 1.0,
+        "val_macro_f1": 0.924171,
+        "val_accuracy": 0.923943
+      },
+      {
+        "max_features": 20000,
+        "use_stopwords": true,
+        "C": 4.0,
+        "val_macro_f1": 0.929978,
+        "val_accuracy": 0.929697
+      },
+      {
+        "max_features": 20000,
+        "use_stopwords": true,
+        "C": 10.0,
+        "val_macro_f1": 0.929381,
+        "val_accuracy": 0.929197
+      },
+      {
+        "max_features": 50000,
+        "use_stopwords": false,
+        "C": 0.5,
+        "val_macro_f1": 0.916881,
+        "val_accuracy": 0.916688
+      },
+      {
+        "max_features": 50000,
+        "use_stopwords": false,
+        "C": 1.0,
+        "val_macro_f1": 0.925346,
+        "val_accuracy": 0.925194
+      },
+      {
+        "max_features": 50000,
+        "use_stopwords": false,
+        "C": 4.0,
+        "val_macro_f1": 0.933109,
+        "val_accuracy": 0.93295
+      },
+      {
+        "max_features": 50000,
+        "use_stopwords": false,
+        "C": 10.0,
+        "val_macro_f1": 0.931642,
+        "val_accuracy": 0.931449
+      },
+      {
+        "max_features": 50000,
+        "use_stopwords": true,
+        "C": 0.5,
+        "val_macro_f1": 0.915463,
+        "val_accuracy": 0.915186
+      },
+      {
+        "max_features": 50000,
+        "use_stopwords": true,
+        "C": 1.0,
+        "val_macro_f1": 0.926236,
+        "val_accuracy": 0.925944
+      },
+      {
+        "max_features": 50000,
+        "use_stopwords": true,
+        "C": 4.0,
+        "val_macro_f1": 0.930202,
+        "val_accuracy": 0.929947
+      },
+      {
+        "max_features": 50000,
+        "use_stopwords": true,
+        "C": 10.0,
+        "val_macro_f1": 0.931222,
+        "val_accuracy": 0.930948
+      }
+    ]
+  }
+}

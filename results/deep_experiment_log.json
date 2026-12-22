@@ -1,0 +1,130 @@
+{
+  "random_seed": 42,
+  "model_family": "bilstm",
+  "choice_reason": "Option B (BiLSTM) selected per Section 7.2 because the local machine is CPU-only (no NVIDIA GPU / CUDA available).",
+  "preprocessing_version": "1.0.0",
+  "sentiment": {
+    "task": "sentiment",
+    "model_name": "bilstm",
+    "architecture": "Embedding(20000, 128) -> Bidirectional(LSTM(128)) -> Dropout(0.4) -> Dense(3, softmax)",
+    "artifact_path": "models\\sentiment_bilstm.keras",
+    "tokenizer_path": "models\\sentiment_bilstm_tokenizer.json",
+    "preprocessing_version": "1.0.0",
+    "hardware": "CPU (Intel 12-core, no NVIDIA GPU)",
+    "train_size": 21172,
+    "val_size": 4537,
+    "classes": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "max_seq_len": 60,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "best_epoch": 1,
+    "val_macro_f1": 0.673014,
+    "val_accuracy": 0.673793,
+    "training_time_seconds": 300.9,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.851,
+        "train_accuracy": 0.6182,
+        "val_macro_f1": 0.673,
+        "val_accuracy": 0.6738
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.5213,
+        "train_accuracy": 0.7929,
+        "val_macro_f1": 0.6657,
+        "val_accuracy": 0.6672
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.3194,
+        "train_accuracy": 0.885,
+        "val_macro_f1": 0.6332,
+        "val_accuracy": 0.6365
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.2011,
+        "train_accuracy": 0.9314,
+        "val_macro_f1": 0.6185,
+        "val_accuracy": 0.6227
+      }
+    ]
+  },
+  "emotion": {
+    "task": "emotion",
+    "model_name": "bilstm",
+    "architecture": "Embedding(20000, 128) -> Bidirectional(LSTM(128)) -> Dropout(0.4) -> Dense(7, softmax)",
+    "artifact_path": "models\\emotion_bilstm.keras",
+    "tokenizer_path": "models\\emotion_bilstm_tokenizer.json",
+    "preprocessing_version": "1.0.0",
+    "hardware": "CPU (Intel 12-core, no NVIDIA GPU)",
+    "train_size": 18652,
+    "val_size": 3997,
+    "classes": [
+      "anger",
+      "disgust",
+      "fear",
+      "joy",
+      "none",
+      "sadness",
+      "surprise"
+    ],
+    "max_seq_len": 60,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "best_epoch": 3,
+    "val_macro_f1": 0.919094,
+    "val_accuracy": 0.918689,
+    "training_time_seconds": 416.28,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.8138,
+        "train_accuracy": 0.7409,
+        "val_macro_f1": 0.8909,
+        "val_accuracy": 0.8904
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.2234,
+        "train_accuracy": 0.9344,
+        "val_macro_f1": 0.9077,
+        "val_accuracy": 0.9074
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.0897,
+        "train_accuracy": 0.9757,
+        "val_macro_f1": 0.9191,
+        "val_accuracy": 0.9187
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.0497,
+        "train_accuracy": 0.987,
+        "val_macro_f1": 0.913,
+        "val_accuracy": 0.9129
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.0285,
+        "train_accuracy": 0.9921,
+        "val_macro_f1": 0.9053,
+        "val_accuracy": 0.9047
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.0217,
+        "train_accuracy": 0.9942,
+        "val_macro_f1": 0.9145,
+        "val_accuracy": 0.9144
+      }
+    ]
+  }
+}

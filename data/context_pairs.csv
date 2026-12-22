@@ -1,0 +1,65 @@
+context,reply,expected_sentiment_with_context,expected_emotion_with_context,shifts_from_reply_only,example_type
+"tum ne meri bohat madad ki, shukriya","wah bohat acha!",positive,joy,no,same_reply_positive
+"bijli phir chali gayi, teesri dafa hai aaj","wah bohat acha!",negative,anger,yes,sarcasm_style
+"mera exam clear ho gaya aur scholarship mil gayi","kya baat hai!",positive,joy,no,same_reply_positive
+"server phir down ho gaya demo ke darmiyan","kya baat hai!",negative,anger,yes,sarcasm_style
+"dost ne mere liye surprise birthday party rakhi","kamaal kar diya",positive,joy,no,same_reply_positive
+"mechanic ne gari theek karne ke bajaye aur kharab kar di","kamaal kar diya",negative,anger,yes,sarcasm_style
+"delivery waqt se pehle aa gayi aur saman sahi tha","bohat khoob",positive,joy,no,same_reply_positive
+"do ghante intezar ke baad waiter ghalat order le aaya","bohat khoob",negative,anger,yes,sarcasm_style
+"aaj barish hui aur mausam thanda ho gaya","maza aa gaya",positive,joy,no,same_reply_positive
+"office ke bahar pani bhar gaya aur gari phans gayi","maza aa gaya",negative,anger,yes,sarcasm_style
+"teacher ne mere project ki tarif ki","shabash beta",positive,joy,no,same_reply_positive
+"bhai ne chai gira di mere laptop ke upar","shabash beta",negative,anger,yes,sarcasm_style
+"mera parcel sahi salamat mil gaya","allah ka shukar hai",positive,joy,no,context_confirm
+"accident mein sab mehfooz rahe kisi ko chot nahi lagi","allah ka shukar hai",positive,joy,no,context_confirm
+"light do din baad aayi aur phone ki battery 1% thi","zabardast service hai",negative,anger,yes,sarcasm_style
+"internet ki speed 50 kbps aa rahi hai aur bill poora aaya","zabardast service hai",negative,anger,yes,sarcasm_style
+"mera boss ne meri salary barha di","dil khush ho gaya",positive,joy,no,direct_positive
+"ghar ja kar pata chala darwaza khula reh gaya tha","dil khush ho gaya",negative,fear,yes,sarcasm_style
+"test mein top position aayi hai","bohat umda",positive,joy,no,direct_positive
+"barish mein naye joote kharab ho gaye","bohat umda",negative,sadness,yes,sarcasm_style
+"bus mere samne se nikal gayi aur main late ho gaya","subah bohat achi shuru hui",negative,anger,yes,sarcasm_style
+"subah nashte ke sath achi khabar mili","subah bohat achi shuru hui",positive,joy,no,direct_positive
+"online order mein toota hua glass nikla","great quality!",negative,disgust,yes,sarcasm_style
+"naye headphones ki sound quality zabardast hai","great quality!",positive,joy,no,direct_positive
+"aaj traffic bilkul jam hai 2 ghante se phanse hue hain","theek hai",negative,anger,yes,neutral_to_negative
+"meeting 3 baje se 3:30 baje shift ho gayi hai","theek hai",neutral,none,no,neutral_confirm
+"doctor ne kaha report bilkul normal hai","theek hai",positive,joy,yes,neutral_to_positive
+"match ke aakhri ball par chakka maar kar jeet gaye","yaqeen nahi aa raha",positive,surprise,yes,ambiguous_to_positive
+"mera phone chori ho gaya market mein","yaqeen nahi aa raha",negative,sadness,yes,ambiguous_to_negative
+"exam ki date achanak ek hafta pehle kar di","yaqeen nahi aa raha",negative,fear,yes,ambiguous_to_negative
+"mere bhai ki shadi fix ho gayi","acha hua",positive,joy,no,direct_positive
+"fraud website ne paise kat liye lekin order nahi aaya","acha hua",negative,anger,yes,sarcasm_style
+"ghar walon se mahine baad mulaqat hui","dil bhar aaya",positive,joy,yes,ambiguous_to_positive
+"dost dusre sheher shift ho gaya hamesha ke liye","dil bhar aaya",negative,sadness,no,direct_sad
+"kisi ne meri wallet wapas kar di poore paison ke sath","abhi bhi ache log hain",positive,joy,no,direct_positive
+"dukan dar ne kharab doodh bech diya aur behas ki","wah kya imaandari hai",negative,disgust,yes,sarcasm_style
+"customer support ne 2 minute mein masla hal kar diya","perfect timing",positive,joy,no,direct_positive
+"bilkul upload ke waqt wifi band ho gaya","perfect timing",negative,anger,yes,sarcasm_style
+"cricket team ne final match jeet liya","hamesha ki tarah",positive,joy,yes,ambiguous_to_positive
+"team phir asaan match haar gayi aakhri over mein","hamesha ki tarah",negative,sadness,yes,ambiguous_to_negative
+"ammi ne biryani banayi hai garam garam","bas yehi chahiye tha",positive,joy,no,direct_positive
+"bimar hon aur upar se gas bhi nahi aa rahi","bas yehi chahiye tha",negative,sadness,yes,sarcasm_style
+"aaj mera interview bohat acha guzra","umeed achi hai",positive,joy,no,direct_positive
+"patient ki tabiyat bohat serious hai ICU mein hain","dua karo",negative,fear,yes,neutral_to_negative
+"meri chhoti si presentation hai kal class mein","dua karo",neutral,fear,no,mild_concern
+"sab ne mil kar mohalla saaf kar diya","behtareen kaam",positive,joy,no,direct_positive
+"sarak khod kar 6 mahine se chhor di hai kisi ne nahi poocha","behtareen kaam",negative,anger,yes,sarcasm_style
+"meri flight cancel ho gayi bina bataye","shukriya airline",negative,anger,yes,sarcasm_style
+"flight time par pahunch gayi aur luggage jaldi mila","shukriya airline",positive,joy,no,direct_positive
+"ghar mein aag lagne se baal baal bach gaye","allah bachaye",negative,fear,no,direct_fear
+"raat ko sunsan gali mein koi peeche aa raha tha","bohat dar lag raha hai",negative,fear,no,direct_fear
+"hospital ke bahar khara hon test report aane wali hai","wait kar raha hon",neutral,fear,no,neutral_with_worry
+"kal university ki library 9 baje khulegi","note kar liya",neutral,none,no,direct_neutral
+"assignment friday tak submit karni hai","samajh gaya",neutral,none,no,direct_neutral
+"new syllabus pdf group mein share kar diya hai","mil gaya shukriya",positive,joy,no,direct_positive
+"kuch log safai ka bilkul khayal nahi rakhte kachra phainkte hain","bohat bura lagta hai",negative,disgust,no,direct_disgust
+"khana bohat ganda tha aur plate bhi saaf nahi thi","bilkul kha nahi saka",negative,disgust,no,direct_disgust
+"tumne bina bataye meri secret sab ko bata di","bohat dukh hua",negative,sadness,no,direct_sad
+"exam mein mehnat ke bawajood kam marks aaye","dil toot gaya",negative,sadness,no,direct_sad
+"nayi movie ka trailer bilkul bakwas tha","waqt zaya",negative,disgust,no,direct_negative
+"dost ke accident ki khabar sun kar sab ghabra gaye","kya hua?",negative,fear,yes,neutral_to_negative
+"aaj meeting kis time hai?","kya hua?",neutral,none,no,direct_neutral
+"mera bike peeche se kisi ne maar diya","koi baat nahi sab theek hai",negative,sadness,yes,positive_words_neg_context
+"aaj mera phone gir gaya aur screen toot gayi","oh bohat afsos hua",negative,sadness,no,direct_sad

@@ -1,0 +1,33 @@
+{
+  "project": "RomanUrduLens",
+  "preprocessing_version": "1.0.0",
+  "random_seed": 42,
+  "generated_at": "2026-12-22T09:50:47.173299+00:00",
+  "selection_rule": "Highest validation Macro F1 across 5-model benchmark (test set locked)",
+  "tasks": {
+    "sentiment": {
+      "live_model_name": "soft_voting_ensemble",
+      "live_model_type": "ensemble",
+      "live_model_display": "Soft-Vote Ensemble (w=(0.6, 0.3, 0.1))",
+      "training_date": "2026-12-22",
+      "train_size": 21172,
+      "val_size": 4537,
+      "test_size": 4538,
+      "validation_macro_f1": 0.7001,
+      "test_macro_f1": 0.704,
+      "preprocessing_version": "1.0.0"
+    },
+    "emotion": {
+      "live_model_name": "soft_voting_ensemble",
+      "live_model_type": "ensemble",
+      "live_model_display": "Soft-Vote Ensemble (w=(0.6, 0.3, 0.1))",
+      "training_date": "2026-12-22",
+      "train_size": 18652,
+      "val_size": 3997,
+      "test_size": 3997,
+      "validation_macro_f1": 0.9354,
+      "test_macro_f1": 0.9278,
+      "preprocessing_version": "1.0.0"
+    }
+  }
+}

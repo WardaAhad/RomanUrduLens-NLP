@@ -1,0 +1,126 @@
+{
+  "passed": 24,
+  "total": 24,
+  "checks": [
+    {
+      "check": "GET / -> 200 & clean HTML",
+      "passed": true,
+      "detail": "status=200, bytes=15141"
+    },
+    {
+      "check": "GET /analyze -> 200 & clean HTML",
+      "passed": true,
+      "detail": "status=200, bytes=8853"
+    },
+    {
+      "check": "GET /context-demo -> 200 & clean HTML",
+      "passed": true,
+      "detail": "status=200, bytes=19919"
+    },
+    {
+      "check": "GET /bulk -> 200 & clean HTML",
+      "passed": true,
+      "detail": "status=200, bytes=5918"
+    },
+    {
+      "check": "GET /performance -> 200 & clean HTML",
+      "passed": true,
+      "detail": "status=200, bytes=19907"
+    },
+    {
+      "check": "GET /about -> 200 & clean HTML",
+      "passed": true,
+      "detail": "status=200, bytes=9321"
+    },
+    {
+      "check": "GET /results/confusion_matrix_sentiment.png -> 200",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "GET /results/confusion_matrix_emotion.png -> 200",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "GET /results/dataset_audit.json -> 404 (security allowlist)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "GET /api/sample-csv -> 200 CSV",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "POST /api/predict positive + latency < 2s",
+      "passed": true,
+      "detail": "9.0 ms | positive (99.4%) | top=['acha', 'zabardast', 'bohat']"
+    },
+    {
+      "check": "POST /api/predict context flip (pos -> neg)",
+      "passed": true,
+      "detail": "positive (60.5%) -> negative (67.9%)"
+    },
+    {
+      "check": "POST /api/predict empty -> 400",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "POST /api/predict non-string -> 400",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "POST /api/predict punctuation-only -> 400",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "POST /api/predict invalid JSON -> 400",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "POST /api/predict 5,000+ chars -> 200",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "POST /api/bulk wrong ext (.txt) -> 400",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "POST /api/bulk empty CSV -> 400",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "POST /api/bulk missing text col -> 400",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "POST /api/bulk > 5,000 rows -> 400",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "POST /api/bulk > 5 MB -> 400/413",
+      "passed": true,
+      "detail": "status=400"
+    },
+    {
+      "check": "POST /api/bulk valid UTF-8-BOM roundtrip",
+      "passed": true,
+      "detail": "17.4 ms | skipped=1"
+    },
+    {
+      "check": "POST /api/bulk 5,000 rows batch speed",
+      "passed": true,
+      "detail": "478.8 ms for 5,000 rows"
+    }
+  ]
+}

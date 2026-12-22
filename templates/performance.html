@@ -1,0 +1,273 @@
+{% extends "base.html" %}
+{% block title %}Metrics{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Metrics</h1>
+    <p>Held-out test evaluation · locked splits</p>
+  </div>
+  {% if metrics %}
+  <div class="meta-row">
+    <span class="meta-chip">Selection: <strong>Val Macro F1</strong></span>
+    <span class="meta-chip">Deep: <strong>{{ metrics.deep_model_family }}</strong></span>
+    {% if audit %}<span class="meta-chip">Seed <strong>{{ audit.random_seed }}</strong></span>{% endif %}
+  </div>
+  {% endif %}
+</div>
+
+{% if not metrics %}
+<div class="alert alert-warning">
+  <strong>No evaluation found.</strong> Run training and evaluation scripts.
+</div>
+{% else %}
+
+<!-- 5-Model Leaderboard -->
+<div class="card">
+  <div class="card-head">
+    <h2>Leaderboard</h2>
+    <span class="card-sub">5 model families · bootstrap 95% CI</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Task</th>
+          <th>Model</th>
+          <th class="num">Val F1</th>
+          <th class="num">Acc.</th>
+          <th class="num">Macro F1</th>
+          <th class="num">95% CI</th>
+          <th class="num">ECE ↓</th>
+          <th class="num">ms</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for task in ['sentiment', 'emotion'] %}
+          {% set tdata = metrics.tasks[task] %}
+          {% for mkey in ['soft_voting_ensemble', 'calibrated_svc', 'tfidf_logreg', 'bilstm', 'complement_nb'] %}
+            {% if mkey in tdata.models %}
+              {% set mdata = tdata.models[mkey] %}
+              <tr>
+                <td style="text-transform: capitalize; font-weight: 650;">{{ task }}</td>
+                <td>{{ mdata.display_name }}</td>
+                <td class="num">{{ "%.4f"|format(mdata.val_macro_f1) }}</td>
+                <td class="num">{{ "%.4f"|format(mdata.accuracy) }}</td>
+                <td class="num" style="font-weight: 750;">{{ "%.4f"|format(mdata.macro_f1) }}</td>
+                <td class="num">
+                  {% if mdata.f1_ci_95 %}[{{ "%.3f"|format(mdata.f1_ci_95[0]) }}, {{ "%.3f"|format(mdata.f1_ci_95[1]) }}]{% else %}—{% endif %}
+                </td>
+                <td class="num">{% if mdata.ece is defined %}{{ "%.4f"|format(mdata.ece) }}{% else %}—{% endif %}</td>
+                <td class="num">{% if mdata.latency_ms is defined %}{{ "%.1f"|format(mdata.latency_ms) }}{% else %}—{% endif %}</td>
+                <td>
+                  {% if mkey == tdata.live_model_name %}
+                    <span class="badge badge-accent">Live ★</span>
+                  {% else %}
+                    <span class="badge badge-compared">Compared</span>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Benchmark & Calibration Plots -->
+{% if bench_exists or cal_exists %}
+<section class="section-gap grid-2">
+  {% if bench_exists %}
+  <div class="card">
+    <div class="card-head">
+      <h2>Benchmark (95% CI)</h2>
+    </div>
+    <img class="cm-img" src="{{ url_for('serve_result_image', filename='model_benchmark.png') }}" alt="Model benchmark chart">
+  </div>
+  {% endif %}
+  {% if cal_exists %}
+  <div class="card">
+    <div class="card-head">
+      <h2>Calibration (ECE)</h2>
+    </div>
+    <img class="cm-img" src="{{ url_for('serve_result_image', filename='calibration_curve.png') }}" alt="Calibration curve">
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+
+<!-- Per-Class Metrics -->
+<section class="section-gap grid-2">
+  {% for task in ['sentiment', 'emotion'] %}
+    {% set tdata = metrics.tasks[task] %}
+    {% set live = tdata.models[tdata.live_model_name] %}
+    <div class="card">
+      <div class="card-head">
+        <h2>{{ task|title }} Per-Class</h2>
+        <span class="badge badge-accent">{{ live.display_name }}</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Class</th>
+              <th class="num">Prec.</th>
+              <th class="num">Recall</th>
+              <th class="num">F1</th>
+              <th class="num">Support</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for cls, vals in live.per_class.items() %}
+            <tr>
+              <td><span class="badge badge-{{ cls }}">{{ cls }}</span></td>
+              <td class="num">{{ "%.4f"|format(vals.precision) }}</td>
+              <td class="num">{{ "%.4f"|format(vals.recall) }}</td>
+              <td class="num" style="font-weight: 700;">{{ "%.4f"|format(vals.f1) }}</td>
+              <td class="num">{{ vals.support }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {% endfor %}
+</section>
+
+<!-- Confusion Matrices -->
+{% if cm_sent_exists or cm_emo_exists %}
+<section class="section-gap">
+  <div class="card">
+    <div class="card-head">
+      <h2>Confusion Matrices</h2>
+      <span class="card-sub">TF-IDF + LogReg vs BiLSTM</span>
+    </div>
+    {% if cm_sent_exists %}
+      <h3>Sentiment</h3>
+      <img class="cm-img" src="{{ url_for('serve_result_image', filename='confusion_matrix_sentiment.png') }}" alt="Sentiment confusion matrices">
+    {% endif %}
+    {% if cm_emo_exists %}
+      <h3 style="margin-top: 18px;">Emotion</h3>
+      <img class="cm-img" src="{{ url_for('serve_result_image', filename='confusion_matrix_emotion.png') }}" alt="Emotion confusion matrices">
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+<!-- Context Pair Eval -->
+{% if metrics.context_pair_evaluation and metrics.context_pair_evaluation.available %}
+{% set ce = metrics.context_pair_evaluation %}
+<section class="section-gap">
+  <div class="card">
+    <div class="card-head">
+      <h2>Context Evaluation</h2>
+      <span class="card-sub">Eval only · not in training</span>
+    </div>
+    <div class="grid-4">
+      <div class="stat-tile">
+        <div class="stat-label">Pairs</div>
+        <div class="stat-value">{{ ce.total_pairs }}</div>
+        <div class="stat-sub">{{ ce.shift_pairs_count }} shifts</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-label">Reply Only</div>
+        <div class="stat-value">{{ "%.1f"|format(ce.sentiment.accuracy_reply_only * 100) }}%</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-label">With Context</div>
+        <div class="stat-value">{{ "%.1f"|format(ce.sentiment.accuracy_with_context * 100) }}%</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-label">Flipped Right</div>
+        <div class="stat-value">{{ ce.sentiment.pairs_flipped_to_expected }}</div>
+        <div class="stat-sub">{{ ce.sentiment.pairs_changed }} total changed</div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Dataset Audit -->
+{% if audit %}
+<section class="section-gap">
+  <div class="card">
+    <div class="card-head">
+      <h2>Dataset Audit</h2>
+      <span class="card-sub">70 / 15 / 15 stratified · seed {{ audit.random_seed }}</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dataset</th>
+            <th class="num">Raw</th>
+            <th class="num">Dupes</th>
+            <th class="num">Short</th>
+            <th class="num">Clean</th>
+            <th class="num">Train</th>
+            <th class="num">Val</th>
+            <th class="num">Test</th>
+            <th class="num">Avg Words</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for name in ['sentiment', 'emotion'] %}
+          {% set a = audit[name] %}
+          <tr>
+            <td style="font-weight: 650;">{{ name|title }}</td>
+            <td class="num">{{ "{:,}".format(a.raw_rows) }}</td>
+            <td class="num">{{ "{:,}".format(a.duplicates_removed) }}</td>
+            <td class="num">{{ "{:,}".format(a.short_or_empty_after_cleaning_removed) }}</td>
+            <td class="num" style="font-weight: 700;">{{ "{:,}".format(a.rows_after_dedup_and_cleaning) }}</td>
+            <td class="num">{{ "{:,}".format(a.split_sizes.train) }}</td>
+            <td class="num">{{ "{:,}".format(a.split_sizes.val) }}</td>
+            <td class="num">{{ "{:,}".format(a.split_sizes.test) }}</td>
+            <td class="num">{{ a.avg_word_count_cleaned }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Error Analysis -->
+{% if metrics.error_analysis_summary %}
+<section class="section-gap">
+  <div class="card">
+    <div class="card-head">
+      <h2>Error Analysis</h2>
+      <span class="card-sub"><code>results/error_analysis.md</code></span>
+    </div>
+    <div class="grid-2">
+      {% for task in ['sentiment', 'emotion'] %}
+      {% set ea = metrics.error_analysis_summary[task] %}
+      <div>
+        <div class="compare-top" style="margin-bottom: 8px;">
+          <h3 style="margin: 0;">{{ task|title }}</h3>
+          <span class="card-sub">{{ ea.total_errors }} / {{ ea.test_size }} ({{ "%.1f"|format(ea.error_rate * 100) }}%)</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Category ({{ ea.reviewed_count }})</th><th class="num">Count</th></tr>
+            </thead>
+            <tbody>
+              {% for cat, cnt in ea.category_counts.items() %}
+              <tr><td><code>{{ cat }}</code></td><td class="num">{{ cnt }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% endif %}
+{% endblock %}

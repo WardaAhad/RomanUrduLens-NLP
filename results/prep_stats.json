@@ -1,0 +1,54 @@
+{
+  "sentiment": {
+    "dataset": "sentiment",
+    "preprocessing_version": "1.0.0",
+    "random_seed": 42,
+    "raw_rows": 30512,
+    "raw_label_distribution": {
+      "positive": 11502,
+      "negative": 10513,
+      "neutral": 8497
+    },
+    "empty_raw_removed": 0,
+    "conflicting_raw_duplicates_removed": 0,
+    "same_label_raw_duplicates_removed": 0,
+    "short_or_empty_after_cleaning_removed": 52,
+    "conflicting_cleaned_duplicates_removed": 59,
+    "same_label_cleaned_duplicates_removed": 154,
+    "total_duplicates_removed": 213,
+    "rows_after_dedup_and_cleaning": 30247,
+    "split_sizes": {
+      "train": 21172,
+      "val": 4537,
+      "test": 4538
+    }
+  },
+  "emotion": {
+    "dataset": "emotion",
+    "preprocessing_version": "1.0.0",
+    "random_seed": 42,
+    "raw_rows": 28002,
+    "raw_label_distribution": {
+      "anger": 4002,
+      "none": 4000,
+      "sad": 4000,
+      "happy": 4000,
+      "fear": 4000,
+      "surprise": 4000,
+      "disgust": 4000
+    },
+    "empty_raw_removed": 0,
+    "conflicting_raw_duplicates_removed": 0,
+    "same_label_raw_duplicates_removed": 11,
+    "short_or_empty_after_cleaning_removed": 12,
+    "conflicting_cleaned_duplicates_removed": 4,
+    "same_label_cleaned_duplicates_removed": 1329,
+    "total_duplicates_removed": 1344,
+    "rows_after_dedup_and_cleaning": 26646,
+    "split_sizes": {
+      "train": 18652,
+      "val": 3997,
+      "test": 3997
+    }
+  }
+}
