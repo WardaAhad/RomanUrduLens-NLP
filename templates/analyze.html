@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% block title %}Analyze Comment{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Analyze a Roman Urdu Comment</h1>
+  <p>Enter a comment (plus optional conversation context) for predictions, leave-one-word-out explainability, live preprocessing trace, and a 5-model side-by-side Arena. Press <code>Ctrl+Enter</code> to analyze.</p>
+</div>
+
+{% if not models_ready %}
+<div class="alert alert-warning">
+  <strong>Model not trained yet.</strong> Train models with <code>python -m training.train_baseline</code>,
+  <code>python -m training.train_deep</code>, and <code>python -m training.evaluate</code> before analyzing comments.
+</div>
+{% endif %}
+
+<div class="card">
+  <form id="analyze-form">
+    <div class="form-group">
+      <label class="form-label" for="comment-input">Comment / Reply <span class="form-hint">(required)</span></label>
+      <textarea id="comment-input" name="text" placeholder="e.g., yeh drama boht acha hai, acting zabardast thi"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="context-input">Previous Message (Context) <span class="form-hint">(optional — compares reply-only vs with-context)</span></label>
+      <input type="text" id="context-input" name="context" placeholder="e.g., bijli phir chali gayi, teesri dafa hai aaj">
+    </div>
+
+    <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+      <button type="submit" id="analyze-btn" class="btn btn-primary">Analyze Comment</button>
+      <button type="button" id="arena-btn" class="btn btn-secondary">Compare All 5 Models</button>
+      <button type="button" id="clear-btn" class="btn btn-secondary">Clear</button>
+    </div>
+
+    <div style="margin-top: 18px;">
+      <div style="font-size: 12px; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.05em;">Try a one-click example:</div>
+      <div class="chip-row">
+        {% for ex in examples %}
+          <button
+            type="button"
+            class="chip"
+            data-example-text="{{ ex.text }}"
+            data-example-context="{{ ex.context }}"
+          >{{ ex.tag }}</button>
+        {% endfor %}
+      </div>
+    </div>
+  </form>
+</div>
+
+<div id="analyze-error" class="alert alert-error hidden section-gap" role="alert"></div>
+
+<section id="analyze-results" class="hidden section-gap">
+  <div class="grid-2">
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;">
+        <div>
+          <div class="stat-label">Sentiment Prediction</div>
+          <div id="sent-label" class="pred-label">—</div>
+        </div>
+        <div id="sent-badge"></div>
+      </div>
+      <div id="sent-conf" class="pred-conf" style="margin-top: 4px;"></div>
+      <div id="sent-low-conf" class="alert alert-warning hidden" style="margin-top: 12px; margin-bottom: 0;">
+        Low confidence — the comment may be ambiguous or sarcastic.
+      </div>
+      <div id="sent-probs" class="prob-list"></div>
+    </div>
+
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;">
+        <div>
+          <div class="stat-label">Emotion Prediction</div>
+          <div id="emo-label" class="pred-label">—</div>
+        </div>
+        <div id="emo-badge"></div>
+      </div>
+      <div id="emo-conf" class="pred-conf" style="margin-top: 4px;"></div>
+      <div id="emo-low-conf" class="alert alert-warning hidden" style="margin-top: 12px; margin-bottom: 0;">
+        Low confidence — the comment may be ambiguous or sarcastic.
+      </div>
+      <div id="emo-probs" class="prob-list"></div>
+    </div>
+  </div>
+
+  <div class="card section-gap">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+      <h2 style="margin: 0;">Important Words (Leave-One-Word-Out Explainability)</h2>
+      <button type="button" id="whatif-btn" class="btn btn-secondary btn-sm hidden">What-If: Remove Top Word</button>
+    </div>
+    <p style="margin: 6px 0 12px; color: var(--ink-secondary); font-size: 13.5px;">
+      Each word is removed one at a time to measure how much the predicted sentiment probability drops (<code>pp</code>). Top 5 influential words are highlighted.
+    </p>
+    <div id="highlight-output" class="highlight-box"></div>
+    <div class="legend-row">
+      <span><span class="legend-dot" style="background: #A7F3D0; border: 1px solid #6EE7B7;"></span>Supports Positive / Joy</span>
+      <span><span class="legend-dot" style="background: #FECDD3; border: 1px solid #FDA4AF;"></span>Supports Negative / Anger</span>
+      <span><span class="legend-dot" style="background: #E2E8F0; border: 1px solid #CBD5E1;"></span>Supports Neutral / Other</span>
+    </div>
+    <div style="margin-top: 12px; font-size: 13px; color: var(--ink-secondary);">
+      <strong>Top drivers:</strong> <span id="top-words-summary">—</span>
+    </div>
+  </div>
+
+  <div id="context-compare-card" class="card section-gap hidden">
+    <h2>Reply Only vs Reply With Context</h2>
+    <p style="margin: 0 0 12px; font-size: 13.5px; color: var(--ink-secondary);">
+      <strong>Previous message:</strong> <span id="cmp-context-text"></span><br>
+      <strong>Reply:</strong> <span id="cmp-reply-text"></span>
+    </p>
+    <div class="grid-2">
+      <div class="compare-box">
+        <div class="stat-label">Reply Only</div>
+        <div style="margin-top: 6px; font-size: 14px;">Sentiment: <span id="cmp-only-sent"></span></div>
+        <div style="margin-top: 6px; font-size: 14px;">Emotion: <span id="cmp-only-emo"></span></div>
+      </div>
+      <div id="cmp-with-box" class="compare-box">
+        <div class="stat-label">Reply With Context</div>
+        <div style="margin-top: 6px; font-size: 14px;">Sentiment: <span id="cmp-ctx-sent"></span></div>
+        <div style="margin-top: 6px; font-size: 14px;">Emotion: <span id="cmp-ctx-emo"></span></div>
+      </div>
+    </div>
+    <p id="cmp-change-note" style="margin: 12px 0 0; font-size: 13.5px; color: var(--ink-secondary);"></p>
+  </div>
+
+  <!-- Live 5-Model Arena -->
+  <div id="arena-card" class="card section-gap hidden">
+    <h2>Live 5-Model Arena (Side-by-Side Comparison)</h2>
+    <p style="margin: 0 0 12px; font-size: 13.5px; color: var(--ink-secondary);">
+      Compares every trained model family live on this exact input — Soft-Vote Ensemble, TF-IDF + LogReg, Calibrated LinearSVC, Complement NB, and Keras BiLSTM.
+    </p>
+    <div class="grid-2">
+      <div>
+        <h3>Sentiment Models</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Model</th><th>Prediction</th><th class="num">Confidence</th></tr></thead>
+            <tbody id="arena-sent-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3>Emotion Models</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Model</th><th>Prediction</th><th class="num">Confidence</th></tr></thead>
+            <tbody id="arena-emo-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Step-by-Step Normalization Trace -->
+  <div class="card section-gap">
+    <details open>
+      <summary>
+        <span>Live Preprocessing &amp; Normalization Trace</span>
+        <span style="font-size: 12px; font-weight: 500; color: var(--ink-muted);">Click to toggle</span>
+      </summary>
+      <div id="trace-grid" class="trace-grid"></div>
+    </details>
+  </div>
+
+  <!-- Developer JSON API Output Viewer -->
+  <div class="card section-gap">
+    <details>
+      <summary>
+        <span>Developer JSON API Response (<code>POST /api/predict</code>)</span>
+        <button type="button" id="copy-json-btn" class="btn btn-secondary btn-sm">Copy JSON</button>
+      </summary>
+      <pre id="json-output" class="json-viewer">{}</pre>
+    </details>
+  </div>
+</section>
+{% endblock %}

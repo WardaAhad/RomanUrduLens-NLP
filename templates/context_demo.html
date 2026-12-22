@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Context Demo{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Context Demo — Same Reply, Different Context</h1>
+  <p>The exact same Roman Urdu phrase can carry genuine praise in one conversation and frustration or irony in another. Every prediction shown below is computed live by the trained local model — never hard-coded.</p>
+</div>
+
+<div class="alert alert-info">
+  <strong>Honest scope note:</strong> Because the main training datasets contain single comments rather than conversation pairs,
+  RomanUrduLens formats context inputs as <code>[CONTEXT] &lt;previous message&gt; [REPLY] &lt;reply&gt;</code>.
+  It <strong>does not claim to detect sarcasm</strong>; sarcasm-style examples illustrate both successes and real limitations.
+</div>
+
+{% if ctx_eval and ctx_eval.available %}
+<section class="grid-4" style="margin-bottom: 22px;">
+  <div class="stat-tile">
+    <div class="stat-label">Curated Context Pairs</div>
+    <div class="stat-value">{{ ctx_eval.total_pairs }}</div>
+    <div class="stat-sub">{{ ctx_eval.shift_pairs_count }} context-shift cases (eval only)</div>
+  </div>
+  <div class="stat-tile">
+    <div class="stat-label">Sentiment (Reply Only)</div>
+    <div class="stat-value">{{ "%.1f"|format(ctx_eval.sentiment.accuracy_reply_only * 100) }}%</div>
+    <div class="stat-sub">Against expected contextual label</div>
+  </div>
+  <div class="stat-tile">
+    <div class="stat-label">Sentiment (With Context)</div>
+    <div class="stat-value">{{ "%.1f"|format(ctx_eval.sentiment.accuracy_with_context * 100) }}%</div>
+    <div class="stat-sub">{{ ctx_eval.sentiment.pairs_flipped_to_expected }} pairs flipped to expected</div>
+  </div>
+  <div class="stat-tile">
+    <div class="stat-label">Emotion (With Context)</div>
+    <div class="stat-value">{{ "%.1f"|format(ctx_eval.emotion.accuracy_with_context * 100) }}%</div>
+    <div class="stat-sub">vs {{ "%.1f"|format(ctx_eval.emotion.accuracy_reply_only * 100) }}% reply-only</div>
+  </div>
+</section>
+{% endif %}
+
+{% if not models_ready %}
+<div class="alert alert-warning">
+  <strong>Model not trained yet.</strong> Run the training scripts to populate live context predictions.
+</div>
+{% endif %}
+
+{% for group in demo_groups %}
+<div class="card">
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px;">
+    <div>
+      <span class="eyebrow" style="margin-bottom: 4px;">Example {{ group.id }}</span>
+      <h2 style="margin: 0;">Reply: &ldquo;{{ group.reply }}&rdquo;</h2>
+    </div>
+    {% if group.predictions %}
+    <div style="font-size: 13px; color: var(--ink-secondary);">
+      Reply only:
+      <span class="badge badge-{{ group.predictions.reply_only.sentiment.label }}">{{ group.predictions.reply_only.sentiment.label }}</span>
+      ({{ "%.1f"|format(group.predictions.reply_only.sentiment.confidence * 100) }}%)
+      ·
+      <span class="badge badge-{{ group.predictions.reply_only.emotion.label }}">{{ group.predictions.reply_only.emotion.label }}</span>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="grid-2">
+    <div class="compare-box">
+      <div class="stat-label">{{ group.context_a.label }}</div>
+      <p style="margin: 4px 0 10px; font-size: 14px; color: var(--ink);">
+        &ldquo;{{ group.context_a.text }}&rdquo;
+      </p>
+      {% if group.predictions %}
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px;">
+        <span class="badge badge-{{ group.predictions.context_a.sentiment.label }}">{{ group.predictions.context_a.sentiment.label }}</span>
+        <span style="font-size: 12.5px; color: var(--ink-muted);">{{ "%.1f"|format(group.predictions.context_a.sentiment.confidence * 100) }}%</span>
+        <span class="badge badge-{{ group.predictions.context_a.emotion.label }}">{{ group.predictions.context_a.emotion.label }}</span>
+        <span style="font-size: 12.5px; color: var(--ink-muted);">{{ "%.1f"|format(group.predictions.context_a.emotion.confidence * 100) }}%</span>
+      </div>
+      {% endif %}
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <span style="font-size: 12.5px; color: var(--ink-muted);">{{ group.context_a.note }}</span>
+        <a class="btn btn-secondary btn-sm" href="{{ url_for('analyze', text=group.reply, context=group.context_a.text) }}">Try in Analyzer</a>
+      </div>
+    </div>
+
+    <div class="compare-box {% if group.predictions and group.predictions.context_a.sentiment.label != group.predictions.context_b.sentiment.label %}changed{% endif %}">
+      <div class="stat-label">{{ group.context_b.label }}</div>
+      <p style="margin: 4px 0 10px; font-size: 14px; color: var(--ink);">
+        &ldquo;{{ group.context_b.text }}&rdquo;
+      </p>
+      {% if group.predictions %}
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px;">
+        <span class="badge badge-{{ group.predictions.context_b.sentiment.label }}">{{ group.predictions.context_b.sentiment.label }}</span>
+        <span style="font-size: 12.5px; color: var(--ink-muted);">{{ "%.1f"|format(group.predictions.context_b.sentiment.confidence * 100) }}%</span>
+        <span class="badge badge-{{ group.predictions.context_b.emotion.label }}">{{ group.predictions.context_b.emotion.label }}</span>
+        <span style="font-size: 12.5px; color: var(--ink-muted);">{{ "%.1f"|format(group.predictions.context_b.emotion.confidence * 100) }}%</span>
+      </div>
+      {% endif %}
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <span style="font-size: 12.5px; color: var(--ink-muted);">{{ group.context_b.note }}</span>
+        <a class="btn btn-secondary btn-sm" href="{{ url_for('analyze', text=group.reply, context=group.context_b.text) }}">Try in Analyzer</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endfor %}
+{% endblock %}

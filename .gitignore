@@ -1,0 +1,38 @@
+# Extra local archive (keep local only)
+extra_local_files.zip
+
+# Raw downloaded datasets (download instructions in data/README.md)
+data/raw/*
+
+# Python virtual environments & caches
+env/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets & environment files
+.env
+.env.*
+*.env
+*.pem
+*.key
+secrets/
+
+# Temporary & log files
+*.tmp
+*.log
+*.bak
+*.swp
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

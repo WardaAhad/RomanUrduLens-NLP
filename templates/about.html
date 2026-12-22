@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}About &amp; Methodology{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>About &amp; Methodology</h1>
+  <p>How RomanUrduLens is built, which datasets and licences it uses, and what the system honestly can and cannot do.</p>
+</div>
+
+<div class="card">
+  <h2>Problem &amp; Goal</h2>
+  <p style="margin: 0; color: var(--ink-secondary); font-size: 14.5px;">
+    English sentiment tools miss Roman Urdu — Urdu written in Latin script with no standardized spelling
+    (<code>boht</code>, <code>bht</code>, <code>bohat</code>, <code>bahut</code>) and frequent English
+    code-mixing. RomanUrduLens provides a transparent, reproducible, locally run NLP web application
+    that predicts both <strong>sentiment</strong> (positive, negative, neutral) and <strong>emotion</strong>
+    (joy, anger, sadness, fear, disgust, surprise, none), explains predictions via leave-one-word-out
+    highlighting, and lets users inspect conversation context effects.
+  </p>
+</div>
+
+<div class="card">
+  <h2>Datasets &amp; Licences</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Task</th><th>Dataset</th><th>Licence</th><th>Key Details</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Sentiment</strong></td>
+          <td>
+            <a href="https://huggingface.co/datasets/junaid008/pak_roman_urdu_sentiment" target="_blank" rel="noopener">pak_roman_urdu_sentiment</a>
+            (UCI 458 + RUSAD UCI 854)
+          </td>
+          <td>CC BY 4.0</td>
+          <td>
+            {% if audit %}{{ "{:,}".format(audit.sentiment.raw_rows) }} raw / {{ "{:,}".format(audit.sentiment.rows_after_dedup_and_cleaning) }} cleaned.{% endif %}
+            <code>source_dataset</code> and <code>source_row</code> dropped before splitting to prevent Neutral-class leakage.
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Emotion</strong></td>
+          <td>
+            <a href="https://huggingface.co/datasets/Khubaib01/RUEmoCorp" target="_blank" rel="noopener">RUEmoCorp</a>
+            (<code>RUEmoCorpus.csv</code>, gold subset)
+          </td>
+          <td>CC BY 4.0 (README also shows Apache 2.0 badge)</td>
+          <td>
+            {% if audit %}{{ "{:,}".format(audit.emotion.raw_rows) }} raw / {{ "{:,}".format(audit.emotion.rows_after_dedup_and_cleaning) }} cleaned.{% endif %}
+            Explicit mapping: <code>happy → joy</code>, <code>sad → sadness</code>. Silver 134K subset not used.
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Context Evaluation</strong></td>
+          <td><code>data/context_pairs.csv</code></td>
+          <td>Project-authored (MIT)</td>
+          <td>64 curated context pairs (29 context-shift cases). Used strictly for evaluation &amp; demo, never for training.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Preprocessing &amp; Modeling Pipeline</h2>
+  <div class="grid-2">
+    <div>
+      <h3>Shared Preprocessing (<code>src/preprocessing.py</code>)</h3>
+      <ul style="margin: 6px 0 0; padding-left: 18px; color: var(--ink-secondary); font-size: 14px; line-height: 1.75;">
+        <li>Lowercase text; remove URLs, emails, and <code>@mentions</code>; unwrap hashtag text.</li>
+        <li>Map common emojis to descriptive tokens (e.g., <code>emoji_laugh</code>, <code>emoji_angry</code>, <code>emoji_love</code>).</li>
+        <li>Collapse 3+ repeated characters to 2 (<code>bohaaaat → bohaat</code>) to retain emphasis.</li>
+        <li>Keep <code>!</code> and <code>?</code> as separate emotion-bearing tokens; remove other punctuation.</li>
+        <li>Apply conservative dictionary normalization (<code>src/normalization_map.py</code>); ambiguous words like <code>main</code> and <code>me</code> are left unchanged.</li>
+        <li>Preserve negation words (<code>nahi</code>, <code>na</code>, <code>mat</code>, <code>kabhi</code>) — never removed as stopwords.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Models &amp; Hardware Selection</h3>
+      <ul style="margin: 6px 0 0; padding-left: 18px; color: var(--ink-secondary); font-size: 14px; line-height: 1.75;">
+        <li><strong>Baseline:</strong> Word TF-IDF (1–2 grams) + Character TF-IDF (3–5 grams, sublinear TF) via <code>FeatureUnion</code> + balanced Logistic Regression, tuned strictly on validation Macro F1.</li>
+        <li><strong>Deep Model:</strong> BiLSTM (Embedding 128 → Bidirectional LSTM 128 → Dropout 0.4 → Softmax), chosen per Option B because training ran on a CPU-only laptop without an NVIDIA GPU.</li>
+        <li><strong>Live model rule:</strong> Best model per task by validation Macro F1 (test split locked and evaluated once).</li>
+        <li><strong>Context method:</strong> Inputs formatted identically as <code>[CONTEXT] &lt;previous&gt; [REPLY] &lt;reply&gt;</code> during both evaluation and live inference.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Honest Limitations &amp; Privacy</h2>
+  <div class="grid-2">
+    <div>
+      <h3>Limitations</h3>
+      <ul style="margin: 6px 0 0; padding-left: 18px; color: var(--ink-secondary); font-size: 14px; line-height: 1.75;">
+        <li>The model can be wrong — especially on sarcasm, very short comments, and heavy spelling variation.</li>
+        <li><strong>No sarcasm-detection claim:</strong> sarcasm-style pairs appear only in the Context Demo and error analysis.</li>
+        <li>Context handling is evaluated separately on a small curated pair set; the primary training datasets contain single comments, not conversation pairs.</li>
+        <li>Emotion labels from RUEmoCorp are inherently subjective and annotators can disagree.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Privacy &amp; Ethics</h3>
+      <ul style="margin: 6px 0 0; padding-left: 18px; color: var(--ink-secondary); font-size: 14px; line-height: 1.75;">
+        <li>Runs 100% locally on <code>http://127.0.0.1:5000</code> (Flask + HTML/CSS/JS; no Streamlit, no cloud hosting).</li>
+        <li>No external AI APIs (no OpenAI, Gemini, or hosted inference endpoints).</li>
+        <li>No user accounts, no login, no database, and no tracking analytics.</li>
+        <li>Uploaded CSV files are parsed and predicted strictly in memory and never written to disk.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>References</h2>
+  <ol style="margin: 6px 0 0; padding-left: 20px; color: var(--ink-secondary); font-size: 13.5px; line-height: 1.8;">
+    <li>UCI Machine Learning Repository — Roman Urdu Data Set (id 458) &amp; RUSAD (id 854), packaged via <a href="https://huggingface.co/datasets/junaid008/pak_roman_urdu_sentiment" target="_blank" rel="noopener">pak_roman_urdu_sentiment</a> (CC BY 4.0).</li>
+    <li>RUEmoCorp — Roman Urdu Emotion Corpus, <a href="https://huggingface.co/datasets/Khubaib01/RUEmoCorp" target="_blank" rel="noopener">Hugging Face</a> / Harvard Dataverse doi:10.7910/DVN/BPWHOZ.</li>
+    <li>Ekman, P. (1992). An argument for basic emotions. <em>Cognition &amp; Emotion</em>, 6(3–4), 169–200.</li>
+    <li>Conneau et al. (2020). Unsupervised Cross-lingual Representation Learning at Scale (XLM-RoBERTa). ACL 2020, arXiv:1911.02116.</li>
+    <li>Flask Documentation: <a href="https://flask.palletsprojects.com" target="_blank" rel="noopener">flask.palletsprojects.com</a> · Scikit-learn Documentation: <a href="https://scikit-learn.org/stable/" target="_blank" rel="noopener">scikit-learn.org</a>.</li>
+  </ol>
+</div>
+{% endblock %}

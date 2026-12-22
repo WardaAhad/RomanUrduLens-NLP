@@ -1,0 +1,138 @@
+{
+  "random_seed": 42,
+  "preprocessing_version": "1.0.0",
+  "sentiment": {
+    "task": "sentiment",
+    "source_name": "pak_roman_urdu_sentiment (UCI 458 + RUSAD UCI 854)",
+    "source_url": "https://huggingface.co/datasets/junaid008/pak_roman_urdu_sentiment",
+    "license": "CC BY 4.0",
+    "notes": "source_dataset and source_row dropped before splitting to prevent leakage.",
+    "preprocessing_version": "1.0.0",
+    "raw_rows": 30512,
+    "raw_label_distribution": {
+      "positive": 11502,
+      "negative": 10513,
+      "neutral": 8497
+    },
+    "rows_after_dedup_and_cleaning": 30247,
+    "empty_raw_removed": 0,
+    "short_or_empty_after_cleaning_removed": 52,
+    "conflicting_raw_duplicates_removed": 0,
+    "same_label_raw_duplicates_removed": 0,
+    "conflicting_cleaned_duplicates_removed": 59,
+    "same_label_cleaned_duplicates_removed": 154,
+    "duplicates_removed": 213,
+    "label_distribution": {
+      "negative": 10502,
+      "neutral": 8365,
+      "positive": 11380
+    },
+    "split_sizes": {
+      "train": 21172,
+      "val": 4537,
+      "test": 4538
+    },
+    "split_label_distribution": {
+      "train": {
+        "negative": 7351,
+        "neutral": 5855,
+        "positive": 7966
+      },
+      "val": {
+        "negative": 1575,
+        "neutral": 1255,
+        "positive": 1707
+      },
+      "test": {
+        "negative": 1576,
+        "neutral": 1255,
+        "positive": 1707
+      }
+    },
+    "avg_word_count_raw": 17.82,
+    "avg_word_count_cleaned": 17.42,
+    "median_word_count_cleaned": 12.0,
+    "split_text_overlap_check": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    }
+  },
+  "emotion": {
+    "task": "emotion",
+    "source_name": "RUEmoCorp (gold annotated RUEmoCorpus.csv)",
+    "source_url": "https://huggingface.co/datasets/Khubaib01/RUEmoCorp",
+    "license": "CC BY 4.0 (README also shows Apache 2.0 badge)",
+    "notes": "Columns 'message' -> 'text', labels 'happy' -> 'joy' and 'sad' -> 'sadness'.",
+    "preprocessing_version": "1.0.0",
+    "raw_rows": 28002,
+    "raw_label_distribution": {
+      "anger": 4002,
+      "none": 4000,
+      "sad": 4000,
+      "happy": 4000,
+      "fear": 4000,
+      "surprise": 4000,
+      "disgust": 4000
+    },
+    "rows_after_dedup_and_cleaning": 26646,
+    "empty_raw_removed": 0,
+    "short_or_empty_after_cleaning_removed": 12,
+    "conflicting_raw_duplicates_removed": 0,
+    "same_label_raw_duplicates_removed": 11,
+    "conflicting_cleaned_duplicates_removed": 4,
+    "same_label_cleaned_duplicates_removed": 1329,
+    "duplicates_removed": 1344,
+    "label_distribution": {
+      "anger": 3999,
+      "disgust": 3615,
+      "fear": 3691,
+      "joy": 3817,
+      "none": 3938,
+      "sadness": 3920,
+      "surprise": 3666
+    },
+    "split_sizes": {
+      "train": 18652,
+      "val": 3997,
+      "test": 3997
+    },
+    "split_label_distribution": {
+      "train": {
+        "anger": 2799,
+        "disgust": 2530,
+        "fear": 2584,
+        "joy": 2672,
+        "none": 2757,
+        "sadness": 2744,
+        "surprise": 2566
+      },
+      "val": {
+        "anger": 600,
+        "disgust": 542,
+        "fear": 554,
+        "joy": 572,
+        "none": 591,
+        "sadness": 588,
+        "surprise": 550
+      },
+      "test": {
+        "anger": 600,
+        "disgust": 543,
+        "fear": 553,
+        "joy": 573,
+        "none": 590,
+        "sadness": 588,
+        "surprise": 550
+      }
+    },
+    "avg_word_count_raw": 19.01,
+    "avg_word_count_cleaned": 19.05,
+    "median_word_count_cleaned": 15.0,
+    "split_text_overlap_check": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    }
+  }
+}

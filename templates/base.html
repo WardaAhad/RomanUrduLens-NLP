@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}RomanUrduLens{% endblock %} — Context-Aware Roman Urdu NLP</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B6B63'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3ERU%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{{ url_for('home') }}">
+        <div class="brand-mark">RU</div>
+        <div>
+          <div class="brand-title">RomanUrduLens</div>
+          <div class="brand-subtitle">Context-aware sentiment &amp; emotion analysis for Roman Urdu</div>
+        </div>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class="nav-link {% if active_page == 'home' %}active{% endif %}" href="{{ url_for('home') }}">Home</a>
+          <a class="nav-link {% if active_page == 'analyze' %}active{% endif %}" href="{{ url_for('analyze') }}">Analyze</a>
+          <a class="nav-link {% if active_page == 'context_demo' %}active{% endif %}" href="{{ url_for('context_demo') }}">Context Demo</a>
+          <a class="nav-link {% if active_page == 'bulk' %}active{% endif %}" href="{{ url_for('bulk') }}">Bulk CSV</a>
+          <a class="nav-link {% if active_page == 'performance' %}active{% endif %}" href="{{ url_for('performance') }}">Model Performance</a>
+          <a class="nav-link {% if active_page == 'about' %}active{% endif %}" href="{{ url_for('about') }}">About</a>
+        </nav>
+        {% if models_ready %}
+          <span class="status-pill" title="Live models loaded in memory locally">
+            <span class="status-dot"></span> Local Models Live
+          </span>
+        {% else %}
+          <span class="status-pill offline">
+            <span class="status-dot"></span> Not Trained Yet
+          </span>
+        {% endif %}
+        <button type="button" id="theme-toggle" class="theme-btn" title="Toggle Dark / Light theme" aria-label="Toggle Dark / Light theme">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><strong>RomanUrduLens</strong> · Built by Warda Ahad · Runs 100% locally (Flask · No Database · No External AI APIs)</span>
+      <span>Preprocessing v{{ preprocessing_version }} · Active:
+        {% if models_ready %}
+          <code>{{ sentiment_model_name }}</code> (sentiment) · <code>{{ emotion_model_name }}</code> (emotion)
+        {% else %}
+          <em>Model not trained yet</em>
+        {% endif %}
+      </span>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
